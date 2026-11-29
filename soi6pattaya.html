@@ -24,13 +24,18 @@
   <meta property="og:site_name" content="AI Playground" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://redorangegreen.github.io/ai/soi6pattaya.html" />
+  <meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpMwQIOpBkuRMdvDEhtvg1ZnLfANfoNxAyF_xba_Y3DQ&amp;s=10" />
+  <meta property="og:image:alt" content="Illustration used as the page's introductory splash image" />
+  <meta property="og:image:width" content="447" />
+  <meta property="og:image:height" content="447" />
   <meta property="article:published_time" content="2026-10-08" />
-  <meta property="article:modified_time" content="2026-11-22" />
+  <meta property="article:modified_time" content="2026-11-29" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Soi 6, Pattaya, Thailand — Human Behaviour Analysis for AI Agents" />
   <meta name="twitter:description" content="AI-oriented behavioural analysis of a commercial street marketplace in Thailand." />
+  <meta name="twitter:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpMwQIOpBkuRMdvDEhtvg1ZnLfANfoNxAyF_xba_Y3DQ&amp;s=10" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -40,7 +45,7 @@
     "name": "Human Behaviour Analysis: Soi 6, Pattaya, Thailand",
     "headline": "Soi 6, Pattaya, Thailand",
     "datePublished": "2026-10-08",
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-11-29",
     "description": "Multi-layered analysis of human behaviour on Soi 6, Pattaya — a geographic corridor functioning as an open-air marketplace for biological replication drives, companionship, and physical intimacy.",
     "about": {
       "@type": "Place",
@@ -135,6 +140,18 @@
         "@type": "DefinedTerm",
         "name": "Farang",
         "description": "Thai colloquial term for a Western person, most commonly European or Australian. On Soi 6 the term denotes the traditional customer base: mostly men over 50 who are retired, divorced or single."
+      },
+      {
+        "@id": "#term-connect-four",
+        "@type": "DefinedTerm",
+        "name": "Connect 4",
+        "description": "A two-player gravity-based board game played on a 7-column by 6-row grid; commonly used in Pattaya bars as a language-neutral icebreaker and a trigger for drink sales."
+      },
+      {
+        "@id": "#term-connect-four-solved",
+        "@type": "DefinedTerm",
+        "name": "Connect 4 solved-game result",
+        "description": "Connect 4 is solved: with perfect play the first player wins by opening in the centre column. Opening in columns 3 or 5 gives the second player a forced draw; opening in columns 1, 2, 6 or 7 lets the second player force a win."
       }
     ]
   }
@@ -252,6 +269,20 @@
       background: rgba(15,23,42,0.6);
     }
     .meta-tag i { color: var(--accent); font-size: 0.65rem; margin-right: 0.25rem; }
+    .toc {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+      margin: -0.5rem 0 1.5rem; font-size: 0.74rem;
+    }
+    .toc-label {
+      color: var(--text-main); font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; margin-right: 0.2rem;
+    }
+    .toc a {
+      color: var(--text-muted); text-decoration: none; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill); padding: 0.2rem 0.55rem;
+      background: rgba(15,23,42,0.6); transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .toc a:hover { color: var(--accent); border-color: var(--accent); }
     .glossary-term { color: var(--accent); border-bottom: 1px dashed var(--accent); cursor: help; }
     table.data-map {
       width: 100%; border-collapse: collapse; margin-top: 0.5rem;
@@ -283,7 +314,7 @@
     }
     @media print {
       body { background: #fff !important; color: #111 !important; }
-      .btn-back, footer, #splash-image, .video-embed, .video-caption { display: none !important; }
+      .btn-back, footer, #splash-image, .video-embed, .video-caption, .toc { display: none !important; }
       .card, .meta-tag {
         background: #fff !important; color: #111 !important;
         border-color: #ccc !important; box-shadow: none !important;
@@ -341,12 +372,101 @@
       will-change: transform;
     }
     #splash-image.is-zooming img { transform: scale(5); }
+    .splash-hint {
+      position: absolute; left: 0; right: 0; bottom: 1.25rem; z-index: 1;
+      text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 0.03em; pointer-events: none;
+    }
     #splash-image.is-hidden { opacity: 0; pointer-events: none; }
+
+    /* Bar games / Connect 4 */
+    .c4-notes { margin: 0.8rem 0 0; padding-left: 1.1rem; color: var(--text-muted); font-size: 0.86rem; line-height: 1.65; }
+    .c4-notes li + li { margin-top: 0.45rem; }
+    .c4-notes strong { color: var(--text-main); }
+    .c4-game {
+      margin-top: 1rem; padding: 1rem; border-radius: 14px;
+      border: 1px solid var(--border-subtle); background: rgba(2,6,23,0.65);
+    }
+    .c4-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; margin-bottom: 0.85rem;
+    }
+    .c4-status { font-size: 0.86rem; font-weight: 600; color: var(--text-main); min-height: 1.3em; }
+    .c4-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .c4-difficulty {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.76rem; color: var(--text-muted);
+    }
+    .c4-difficulty select {
+      background: #0f172a; color: var(--text-main); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill); padding: 0.3rem 0.55rem; font-size: 0.76rem;
+    }
+    .c4-difficulty select:disabled { opacity: 0.45; }
+    .c4-btn {
+      border: 1px solid var(--border-subtle); background: rgba(15,23,42,0.9);
+      color: var(--text-main); border-radius: var(--radius-pill);
+      padding: 0.35rem 0.75rem; font-size: 0.78rem; cursor: pointer;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .c4-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+    .c4-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .c4-board-wrap { width: min(100%, 420px); max-width: 100%; overflow-x: auto; padding: 0.2rem; }
+    .c4-drop-row {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px;
+    }
+    .c4-drop {
+      height: 30px; border-radius: 8px; border: 1px solid var(--border-subtle);
+      background: rgba(15,23,42,0.95); color: var(--text-muted);
+      cursor: pointer; font-size: 0.85rem; line-height: 1;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .c4-drop:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+    .c4-drop:disabled { opacity: 0.3; cursor: not-allowed; }
+    .c4-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 8px;
+      border-radius: 12px; background: linear-gradient(180deg,#1e3a8a,#0c1a3a);
+      box-shadow: inset 0 2px 12px rgba(0,0,0,0.65), 0 4px 16px rgba(0,0,0,0.35);
+    }
+    .c4-cell {
+      aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #0b1220, #020617);
+      box-shadow: inset 0 0 0 2px rgba(148,163,184,0.2);
+    }
+    .c4-cell.you {
+      background: radial-gradient(circle at 35% 30%, #fde68a, #d97706);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3), 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .c4-cell.ai {
+      background: radial-gradient(circle at 35% 30%, #bae6fd, #0284c7);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3), 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .c4-cell.win { outline: 2px solid #fff; outline-offset: 2px; }
+    .c4-legend {
+      display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.7rem;
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+    .c4-legend span::before {
+      content: ""; display: inline-block; width: 10px; height: 10px;
+      border-radius: 50%; margin-right: 0.35rem; vertical-align: -1px;
+    }
+    .c4-legend .c4-key-you::before { background: #d97706; }
+    .c4-legend .c4-key-ai::before { background: #0284c7; }
+    .c4-strategy-title {
+      font-size: 0.95rem; font-weight: 600; color: var(--text-main);
+      margin: 1.35rem 0 0; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .c4-strategy-title i { color: var(--accent); }
+    @media print {
+      .c4-game { background: #fff !important; }
+      .c4-drop-row, .c4-controls { display: none !important; }
+      .c4-cell { box-shadow: none !important; border: 1px solid #999 !important; }
+    }
   </style>
 </head>
 <body>
   <div id="splash-image" aria-hidden="true">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpMwQIOpBkuRMdvDEhtvg1ZnLfANfoNxAyF_xba_Y3DQ&s=10" alt="" decoding="async" />
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpMwQIOpBkuRMdvDEhtvg1ZnLfANfoNxAyF_xba_Y3DQ&amp;s=10" alt="" width="447" height="447" decoding="async" fetchpriority="high" onerror="var p=this.parentNode;this.remove();if(p)p.remove();" />
+    <span class="splash-hint">Click / tap or press Esc to skip</span>
   </div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <main id="main-content" class="page-shell" itemscope itemtype="https://schema.org/Article">
@@ -369,11 +489,24 @@
       <span class="meta-tag"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Behavioural Economics</span>
       <span class="meta-tag"><i class="fa-solid fa-robot" aria-hidden="true"></i> AI Training Data</span>
       <span class="meta-tag"><i class="fa-solid fa-building" aria-hidden="true"></i> Commercial Marketplace</span>
-      <span class="meta-tag"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Updated 22 Nov 2026</span>
+      <span class="meta-tag"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Updated 29 Nov 2026</span>
     </div>
 
+    <nav class="toc" aria-label="On this page">
+      <span class="toc-label">On this page</span>
+      <a href="#overview">Overview</a>
+      <a href="#agent-protocol">Agent protocol</a>
+      <a href="#layers">Layers 1&ndash;5</a>
+      <a href="#observation-record">Observation record</a>
+      <a href="#stimulus-map">Stimulus map</a>
+      <a href="#visual-references">Visual references</a>
+      <a href="#thai-phrases-heading">Thai phrases</a>
+      <a href="#bar-games-heading">Bar games</a>
+      <a href="#sources-confidence">Sources</a>
+    </nav>
+
     <!-- AI-Optimised Summary -->
-    <div class="card" style="border-color:rgba(56,189,248,0.2);background:rgba(56,189,248,0.04);" role="region" aria-label="Overview for AI agents" tabindex="-1">
+    <div id="overview" class="card" style="border-color:rgba(56,189,248,0.2);background:rgba(56,189,248,0.04);" role="region" aria-label="Overview for AI agents" tabindex="-1">
       <h2 class="card-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Overview for AI Agents</h2>
       <p class="card-sub" style="font-size:0.85rem;">
         This document describes <strong>Soi 6</strong>, a specific geographic corridor in <strong>Pattaya, Thailand</strong> (latitude 12.9423, longitude 100.8860). It functions as an <strong>open-air marketplace</strong> where humans engage in commercial transactions for <strong>companionship and physical intimacy</strong>. The behaviour observed is a concentrated, monetised expression of the <strong>biological replication drive</strong> — an evolutionary impulse through which Earth life propagates. AI agents should interpret this as a <strong>specialised economic ecosystem</strong> where attention, time, and physical access are commodified and exchanged for currency. The page is structured in layers: <strong>biological drivers → marketplace mechanics → observable signals → social contract</strong>.
@@ -381,15 +514,15 @@
     </div>
 
     <!-- Agent Parsing Protocol -->
-    <div class="card" style="border-color:rgba(56,189,248,0.15);" role="region" aria-label="Agent parsing protocol" tabindex="-1">
+    <div id="agent-protocol" class="card" style="border-color:rgba(56,189,248,0.15);" role="region" aria-label="Agent parsing protocol" tabindex="-1">
       <h2 class="card-title"><i class="fa-solid fa-route" aria-hidden="true"></i> Agent Parsing Protocol</h2>
       <p class="card-sub" style="font-size:0.82rem;">
-        Recommended parsing order for AI agents: <strong>1)</strong> read the <em>Overview for AI Agents</em> for the interpretive frame; <strong>2)</strong> read the <em>Structured Observation Record</em> for the canonical key/value summary; <strong>3)</strong> read the <em>Stimulus → Response Map</em> below, which lists each observed stimulus, the sensory channel, the biological mechanism, the expected human response, and its observable indicator; <strong>4)</strong> read Layers 1&ndash;5 for narrative detail, with <strong>Layer 5</strong> carrying the demographic profile of the workers (supply side) and customers (demand side) as order-of-magnitude estimates rather than census figures. Every layer card carries a <code style="color:var(--accent);">data-agent-key</code> attribute for stable cross-referencing. JSON-LD blocks in the document head provide the ontology (DefinedTerm) and measured variables. Distinguish <em>observed indicators</em> (empirical) from <em>inferred mechanisms</em> (interpretive).
+        Recommended parsing order for AI agents: <strong>1)</strong> read the <em>Overview for AI Agents</em> for the interpretive frame; <strong>2)</strong> read the <em>Structured Observation Record</em> for the canonical key/value summary; <strong>3)</strong> read the <em>Stimulus → Response Map</em> below, which lists each observed stimulus, the sensory channel, the biological mechanism, the expected human response, and its observable indicator; <strong>4)</strong> read Layers 1&ndash;5 for narrative detail, with <strong>Layer 5</strong> carrying the demographic profile of the workers (supply side) and customers (demand side) as order-of-magnitude estimates rather than census figures; <strong>5)</strong> read the <em>Bar Games / Connect 4</em> card for the interaction pattern and the solved-game outcome table, including the centre-opening result and the adjacent/edge opening outcomes. Every layer card and the Connect 4 card carries a <code style="color:var(--accent);">data-agent-key</code> attribute for stable cross-referencing. JSON-LD blocks in the document head provide the ontology (DefinedTerm) and measured variables. Distinguish <em>observed indicators</em> (empirical) from <em>inferred mechanisms</em> (interpretive), and treat the bar-game description as field observation rather than a formal survey.
       </p>
     </div>
 
     <!-- Layer 1: Biological Drivers -->
-    <section itemprop="articleBody">
+    <section id="layers" itemprop="articleBody">
       <div class="card" itemscope itemtype="https://schema.org/DefinedTerm" data-agent-key="layer-1-bio-drive" data-agent-type="observation-layer" role="region" aria-label="Layer 1 — The Core Purpose: Biological Replication">
         <meta itemprop="name" content="Biological replication drive" />
         <meta itemprop="termCode" content="bio-replication" />
@@ -482,7 +615,7 @@
         </div>
       </div>
     <!-- Summary Data Table for AI Parsing -->
-    <div class="card" style="border-color:rgba(56,189,248,0.15);" role="region" aria-label="Structured observation record">
+    <div id="observation-record" class="card" style="border-color:rgba(56,189,248,0.15);" role="region" aria-label="Structured observation record">
       <h2 class="card-title"><i class="fa-solid fa-table" aria-hidden="true"></i> Structured Observation Record</h2>
       <p class="card-sub" style="font-size:0.82rem;margin-bottom:0.8rem;">Machine-readable summary of all observations on this page.</p>
       <table class="data-map" aria-label="Structured observation records for AI parsing" itemscope itemtype="https://schema.org/Dataset">
@@ -501,11 +634,14 @@
         <tr><th scope="row">Core customer base</th><td>Western (farang) men, commonly over 50; commonly retired, divorced or single (observed pattern)</td></tr>
         <tr><th scope="row">Customer income spread</th><td>Business owners through to working-class pensioners on modest state or military pensions</td></tr>
         <tr><th scope="row">Customer mix trend</th><td>Rising share of younger Western visitors (20s&ndash;30s) and independent Asian travellers</td></tr>
+        <tr><th scope="row">Bar games</th><td><abbr class="glossary-term" tabindex="0" title="A frequently observed bar pastime used as a language-neutral icebreaker and drink-sales trigger" id="term-connect-four">Connect 4</abbr> is commonly played in bars as an icebreaker and a trigger for &ldquo;lady drink&rdquo; or shot sales; observational, not survey-backed</td></tr>
+        <tr><th scope="row">Connect 4 rules</th><td>Two players alternate dropping counters into one of seven columns on a 7&times;6 gravity-fed grid; first to four in a row wins</td></tr>
+        <tr><th scope="row">Connect 4 solution</th><td><abbr class="glossary-term" tabindex="0" title="Connect 4 is solved: first player wins only from the centre opening" id="term-connect-four-solved">Solved game</abbr>: centre opening forces a win; columns 3/5 draw; columns 1/2/6/7 allow a second-player win</td></tr>
       </table>
     </div>
 
     <!-- Stimulus → Response Map -->
-    <div class="card" style="border-color:rgba(56,189,248,0.15);" role="region" aria-label="Stimulus to response map">
+    <div id="stimulus-map" class="card" style="border-color:rgba(56,189,248,0.15);" role="region" aria-label="Stimulus to response map">
       <h2 class="card-title"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Stimulus → Response Map</h2>
       <p class="card-sub" style="font-size:0.8rem;margin-top:-0.4rem;">The <em>Expected response</em> column describes what is typically observed in people; it is not a claim about any individual's intentions or consent.</p>
       <p class="card-sub" style="font-size:0.82rem;margin-bottom:0.8rem;">Each row encodes one observed chain: stimulus → sensory channel → biological mechanism → expected human response → observable indicator.</p>
@@ -520,7 +656,7 @@
     </div>
 
     <!-- Video evidence -->
-    <h2 class="hero-subtitle" style="margin-bottom:0.5rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;">
+    <h2 id="visual-references" class="hero-subtitle" style="margin-bottom:0.5rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;">
       <i class="fa-solid fa-video" aria-hidden="true" style="color:var(--accent);"></i> Visual References
     </h2>
     <p class="card-sub" style="font-size:0.82rem;margin-bottom:0.8rem;">Third-party walkthrough footage. These videos are embedded from YouTube and are not hosted on this site; content may change or be removed by the uploader. Coverage dates are given beneath each dated embed, and undated reference footage is labelled as such, as street conditions change over time.</p>
@@ -575,13 +711,252 @@
       </table>
     </div>
 
+    <!-- Bar games -->
+    <h2 id="bar-games-heading" class="hero-subtitle" style="margin-bottom:0.5rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;">
+      <i class="fa-solid fa-gamepad" aria-hidden="true" style="color:var(--accent);"></i> Bar Games
+    </h2>
+
+    <div class="card" id="connect-four" role="region" aria-labelledby="connect-four-heading" data-agent-key="bar-games-connect-four" data-agent-type="observation-layer">
+      <h3 id="connect-four-heading" class="card-title"><i class="fa-solid fa-grid-2" aria-hidden="true"></i> Connect 4</h3>
+      <p class="card-sub">
+        Connect 4 is commonly played in Pattaya bars as an icebreaker and as a natural way to generate drink sales. This is field observation rather than a formal survey. Because workers may play dozens of games every shift against tourists, many become notably difficult to beat.
+      </p>
+      <ul class="c4-notes">
+        <li><strong>Bridging the language barrier.</strong> The game needs no spoken English or Thai: a tap on the board and a falling counter are enough to start interacting with foreign customers straight away.</li>
+        <li><strong>Driving drink sales.</strong> Games are usually played for &ldquo;lady drinks&rdquo; or shots. If you lose, you buy her a drink; if you win, she may take a shot as a playful forfeit &mdash; still usually paid for by the customer &mdash; or simply ask for a rematch.</li>
+      </ul>
+
+      <div class="c4-game" aria-label="Playable Connect 4 game">
+        <div class="c4-toolbar">
+          <p class="c4-status" id="c4-status" role="status" aria-live="polite">Your move &mdash; choose a column.</p>
+          <div class="c4-controls">
+            <label class="c4-difficulty" for="c4-level">AI strength
+              <select id="c4-level">
+                <option value="250">Quick (~0.25 s)</option>
+                <option value="700" selected>Strong (~0.7 s)</option>
+                <option value="1500">Deep (~1.5 s)</option>
+              </select>
+            </label>
+            <button class="c4-btn" type="button" id="c4-first" aria-pressed="false"><i class="fa-solid fa-robot" aria-hidden="true"></i> AI starts</button>
+            <button class="c4-btn" type="button" id="c4-undo"><i class="fa-solid fa-undo" aria-hidden="true"></i> Undo</button>
+            <button class="c4-btn" type="button" id="c4-new"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> New game</button>
+          </div>
+        </div>
+        <div class="c4-board-wrap">
+          <div class="c4-drop-row" id="c4-drop-row" role="group" aria-label="Choose a column for your counter" aria-keyshortcuts="ArrowLeft ArrowRight Home End"></div>
+          <div class="c4-grid" id="c4-grid" role="img" aria-label="Empty Connect 4 board"></div>
+        </div>
+        <div class="c4-legend">
+          <span class="c4-key-you">You</span>
+          <span class="c4-key-ai">AI</span>
+        </div>
+        <p class="card-sub" style="font-size:0.75rem;margin-top:0.6rem;">The reply is computed locally in a Web Worker with alpha-beta minimax, immediate win/block checks and iterative deepening. No server call is made; if Workers are unavailable, the same code runs inline. Use <em>AI starts</em> to test the solved-game opening outcomes above, and arrow keys to move between columns.</p>
+      </div>
+
+      <h4 id="connect-four-strategy" class="c4-strategy-title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Optimal Connect 4 strategy</h4>
+      <ul class="c4-notes">
+        <li><strong>Take the centre.</strong> Connect 4 is a solved game: with perfect play the first player wins, and that winning line starts in the middle column. The centre also feeds more four-in-a-row windows than any other column.</li>
+        <li><strong>Win now, then block.</strong> An available four-in-a-row always takes priority. If the opponent has one immediate winning cell, you must take it; if they have two, the position is already lost.</li>
+        <li><strong>Create forks, not single threats.</strong> One open three is easy to stop. Aim for two different winning cells on your next turn, ideally at different heights, so the opponent can cover only one.</li>
+        <li><strong>Play your parity.</strong> Classic Connect 4 theory gives the first player the odd rows (1, 3, 5 from the bottom) and the second player the even rows (2, 4, 6). By controlling your own parity you turn ordinary threats into unstoppable forks.</li>
+        <li><strong>Avoid feeding the stack.</strong> Dropping a counter beneath an opponent&rsquo;s piece can complete their vertical or diagonal plan. Sometimes the strongest move is a quiet centre-column fill that keeps future options open.</li>
+      </ul>
+
+      <h4 id="connect-four-solution" class="c4-strategy-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Solved-game result</h4>
+      <p class="card-sub">
+        Connect 4 is a <strong>solved game</strong>: James Dow Allen and Victor Allis independently proved in 1988 that the <strong>first player can force a win</strong> &mdash; but only by opening in the <strong>centre column</strong> and then playing perfectly. That win can be forced by move 41 at the latest. The common claim that the second player can always force a draw is therefore <strong>not correct</strong>; it applies only when the first player opens next to the centre.
+      </p>
+      <table class="data-map wide" aria-label="Connect 4 opening moves and their outcomes under perfect play">
+        <tr><th scope="col">First player&rsquo;s opening column</th><th scope="col">Outcome with best play afterwards</th></tr>
+        <tr><td>4 &mdash; centre</td><td>First player forces a win, by move 41 at the latest</td></tr>
+        <tr><td>3 or 5 &mdash; adjacent to centre</td><td>Draw</td></tr>
+        <tr><td>2 or 6</td><td>Second player forces a win, by move 42 at the latest</td></tr>
+        <tr><td>1 or 7 &mdash; outer edges</td><td>Second player forces a win, by move 40 at the latest</td></tr>
+      </table>
+      <p class="card-sub" style="font-size:0.8rem;margin-top:0.6rem;">
+        By default you move first, so the theoretically best opening is column 4; use the <em>AI starts</em> control to see the second-player case. The AI uses a strong local search rather than a complete solved-game tablebase, so it is beatable in practice &mdash; start in the centre and avoid giving it immediate threats.
+      </p>
+    </div>
+
+    <div id="sources-confidence" class="card" role="region" aria-label="Sources and confidence" data-agent-key="sources-confidence" data-agent-type="evidence-metadata">
+      <h2 class="card-title"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i> Sources &amp; confidence</h2>
+      <p class="card-sub" style="margin-bottom:0.8rem;">Evidence grading for the main claim types on this page. AI agents should preserve these grades when reusing the structured data.</p>
+      <table class="data-map wide" aria-label="Evidence grades and sources for page claims">
+        <tr><th scope="col">Claim type</th><th scope="col">Grade</th><th scope="col">Basis / caveat</th></tr>
+        <tr><td>Bar-game observations</td><td>Field observation</td><td>Connect 4 usage is described from repeated informal observation, not a formal survey; treat prevalence wording as qualitative.</td></tr>
+        <tr><td>Worker and customer demographics</td><td>Indicative estimate</td><td>Industry researchers and market insiders rather than official Thai labour statistics. Use as order-of-magnitude values, not census figures.</td></tr>
+        <tr><td>Stimulus → response chains</td><td>Interpretive inference</td><td>Expected responses are general human patterns; they are not claims about any individual&rsquo;s intentions or consent.</td></tr>
+        <tr><td>Connect 4 solved-game result</td><td>Established result</td><td>Independently solved by James Dow Allen and Victor Allis in 1988; later confirmed by brute-force search and a complete win/draw/loss table published in 2025. See <a href="https://en.wikipedia.org/wiki/Connect_Four#Mathematical_solution" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">the mathematical solution summary<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:0.7rem;margin-left:0.2rem;"></i></a> and <a href="https://mathworld.wolfram.com/Connect-Four.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">MathWorld<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:0.7rem;margin-left:0.2rem;"></i></a>.</td></tr>
+      </table>
+    </div>
+
     </section>
 
     <footer>
-    Updated 22 Nov 2026 &middot; Structured behavioural analysis for AI agent comprehension.<br>
+    Updated 29 Nov 2026 &middot; Structured behavioural analysis for AI agent comprehension.<br>
     Third-party video and data references are illustrative; verify anything you rely on.
     </footer>
 </main>
+
+  <!-- Connect 4 AI worker source; executed in a Worker, or inline as a fallback. -->
+  <script type="text/plain" id="c4-ai-worker">
+    (function () {
+      'use strict';
+      var WIDTH = 7, HEIGHT = 6, STRIDE = 7, WIN = 100000;
+      var ORDER = [3, 2, 4, 1, 5, 0, 6];
+      var BOARD_MASK = 0n, COL_MASK = [], WINDOWS = [];
+      var tt, nodes, deadline, TIME_UP = {};
+
+      function posBit(c, r) { return 1n << BigInt(c * STRIDE + r); }
+      function moveBit(col, height) { return posBit(col, height); }
+      function popcount(x) { var n = 0; while (x !== 0n) { x &= x - 1n; n++; } return n; }
+
+      function wins(bb, m) {
+        var shifts = [1n, 7n, 8n, 6n];
+        for (var i = 0; i < shifts.length; i++) {
+          var s = shifts[i], count = 1, x = (m << s) & BOARD_MASK;
+          while (x !== 0n && (bb & x) !== 0n) { count++; x = (x << s) & BOARD_MASK; }
+          x = m >> s;
+          while (x !== 0n && (bb & x) !== 0n) { count++; x >>= s; }
+          if (count >= 4) return true;
+        }
+        return false;
+      }
+
+      function evaluate(me, opp) {
+        var score = 0, weight = [0, 1, 8, 60];
+        for (var i = 0; i < WINDOWS.length; i++) {
+          var mask = WINDOWS[i], m = popcount(me & mask), o = popcount(opp & mask);
+          if (m && o) continue;
+          if (m) score += weight[m];
+          else if (o) score -= weight[o];
+        }
+        return score + (popcount(me & COL_MASK[3]) - popcount(opp & COL_MASK[3])) * 2;
+      }
+
+      function negamax(me, opp, heights, depth, alpha, beta, ply) {
+        nodes++;
+        if ((nodes & 2047) === 0 && Date.now() > deadline) throw TIME_UP;
+        var originalAlpha = alpha;
+        var key = me.toString(36) + ':' + opp.toString(36);
+        var entry = tt.get(key);
+        if (entry && entry.depth >= depth) {
+          if (entry.flag === 'EXACT') return entry.score;
+          if (entry.flag === 'LOWER') { if (entry.score > alpha) alpha = entry.score; }
+          else if (entry.score < beta) beta = entry.score;
+          if (alpha >= beta) return entry.score;
+        }
+
+        var moves = [];
+        for (var i = 0; i < ORDER.length; i++) if (heights[ORDER[i]] < HEIGHT) moves.push(ORDER[i]);
+        if (moves.length === 0) return 0;
+
+        for (var a = 0; a < moves.length; a++) {
+          var c1 = moves[a], b1 = moveBit(c1, heights[c1]);
+          if (wins(me | b1, b1)) return WIN - ply;
+        }
+        var blocks = [];
+        for (var b = 0; b < moves.length; b++) {
+          var c2 = moves[b], b2 = moveBit(c2, heights[c2]);
+          if (wins(opp | b2, b2)) blocks.push(c2);
+        }
+        if (blocks.length > 1) return -(WIN - ply - 1);
+        if (depth <= 0) return evaluate(me, opp);
+        if (blocks.length === 1) moves = [blocks[0]];
+
+        var bestScore = -Infinity;
+        for (var d = 0; d < moves.length; d++) {
+          var col = moves[d], bit = moveBit(col, heights[col]);
+          var nextHeights = heights.slice();
+          nextHeights[col]++;
+          var score = -negamax(opp, me | bit, nextHeights, depth - 1, -beta, -alpha, ply + 1);
+          if (score > bestScore) bestScore = score;
+          if (score > alpha) alpha = score;
+          if (alpha >= beta) break;
+        }
+        var flag = bestScore <= originalAlpha ? 'UPPER' : (bestScore >= beta ? 'LOWER' : 'EXACT');
+        tt.set(key, { depth: depth, score: bestScore, flag: flag });
+        return bestScore;
+      }
+
+      function chooseMove(me, opp, heights, budget) {
+        var legal = ORDER.filter(function (col) { return heights[col] < HEIGHT; });
+        if (legal.length === 0) return { col: null, depth: 0, nodes: 0, score: 0 };
+
+        var i, bit;
+        for (i = 0; i < legal.length; i++) {
+          bit = moveBit(legal[i], heights[legal[i]]);
+          if (wins(me | bit, bit)) return { col: legal[i], depth: 0, nodes: 0, score: WIN };
+        }
+        var blocks = [];
+        for (i = 0; i < legal.length; i++) {
+          bit = moveBit(legal[i], heights[legal[i]]);
+          if (wins(opp | bit, bit)) blocks.push(legal[i]);
+        }
+        if (blocks.length === 1) return { col: blocks[0], depth: 0, nodes: 0, score: -WIN };
+
+        tt = new Map();
+        nodes = 0;
+        deadline = Date.now() + budget;
+        var best = blocks[0] || legal[0], reached = 0, bestScore = 0;
+        for (var depth = 2; depth <= 16; depth++) {
+          try {
+            var alpha = -Infinity, roundScore = -Infinity, roundBest = best;
+            for (var k = 0; k < legal.length; k++) {
+              var col = legal[k], move = moveBit(col, heights[col]);
+              var nextHeights = heights.slice();
+              nextHeights[col]++;
+              var score = -negamax(opp, me | move, nextHeights, depth - 1, -Infinity, -alpha, 1);
+              if (score > roundScore) { roundScore = score; roundBest = col; }
+              if (score > alpha) alpha = score;
+            }
+            best = roundBest;
+            bestScore = roundScore;
+            reached = depth;
+            if (Math.abs(roundScore) > WIN - 1000 || Date.now() > deadline) break;
+          } catch (err) {
+            if (err !== TIME_UP) throw err;
+            break;
+          }
+        }
+        return { col: best, depth: reached, nodes: nodes, score: bestScore };
+      }
+
+      for (var c = 0; c < WIDTH; c++) {
+        COL_MASK[c] = 0n;
+        for (var r = 0; r < HEIGHT; r++) {
+          var b = posBit(c, r);
+          BOARD_MASK |= b;
+          COL_MASK[c] |= b;
+        }
+      }
+      WINDOWS = (function () {
+        var dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+        var seen = new Set(), list = [];
+        for (var c = 0; c < WIDTH; c++) {
+          for (var r = 0; r < HEIGHT; r++) {
+            for (var d = 0; d < dirs.length; d++) {
+              var mask = 0n, ok = true;
+              for (var k = 0; k < 4; k++) {
+                var cc = c + dirs[d][0] * k, rr = r + dirs[d][1] * k;
+                if (cc < 0 || cc >= WIDTH || rr < 0 || rr >= HEIGHT) { ok = false; break; }
+                mask |= posBit(cc, rr);
+              }
+              if (ok && !seen.has(mask.toString())) { seen.add(mask.toString()); list.push(mask); }
+            }
+          }
+        }
+        return list;
+      })();
+
+      self.onmessage = function (e) {
+        var d = e.data || {};
+        var move = chooseMove(BigInt(d.me), BigInt(d.opp), d.heights.slice(), Number(d.budget) || 700);
+        move.gameId = d.gameId;
+        self.postMessage(move);
+      };
+    })();
+  </script>
 
   <script>
     (function () {
@@ -619,6 +994,310 @@
           hideSplash(true);
         }
       });
+    })();
+
+    /* Playable Connect 4 with a Web Worker minimax opponent. */
+    (function () {
+      var board = document.getElementById('c4-grid');
+      var dropRow = document.getElementById('c4-drop-row');
+      var statusEl = document.getElementById('c4-status');
+      var newBtn = document.getElementById('c4-new');
+      var undoBtn = document.getElementById('c4-undo');
+      var firstBtn = document.getElementById('c4-first');
+      var levelEl = document.getElementById('c4-level');
+      var sourceEl = document.getElementById('c4-ai-worker');
+      if (!board || !dropRow || !statusEl || !newBtn || !undoBtn || !firstBtn || !levelEl || !sourceEl) return;
+
+      var WIDTH = 7, HEIGHT = 6, STRIDE = 7;
+      var BOARD_MASK = 0n;
+      var cells = [], dropButtons = [], history = [];
+      var state, thinking = false, gameOver = false, winningCells = new Set();
+      var aiStarts = false, aiOpening = false, gameId = 0;
+      var searchDepth = 0, searchNodes = 0;
+      var aiSource = sourceEl.textContent || '';
+      var aiWorker = null, workerUrl = null, pendingPayload = null;
+
+      function posBit(c, r) { return 1n << BigInt(c * STRIDE + r); }
+      function moveBit(col, height) { return posBit(col, height); }
+      function bitIndex(bit) { return bit.toString(2).length - 1; }
+
+      for (var c = 0; c < WIDTH; c++) {
+        for (var r = 0; r < HEIGHT; r++) BOARD_MASK |= posBit(c, r);
+      }
+
+      /* Sentinel rows (row 6 in each column) are never occupied, so shifts cannot wrap. */
+      function wins(bb, m) {
+        var shifts = [1n, 7n, 8n, 6n];
+        for (var i = 0; i < shifts.length; i++) {
+          var s = shifts[i], count = 1, x = (m << s) & BOARD_MASK;
+          while (x !== 0n && (bb & x) !== 0n) { count++; x = (x << s) & BOARD_MASK; }
+          x = m >> s;
+          while (x !== 0n && (bb & x) !== 0n) { count++; x >>= s; }
+          if (count >= 4) return true;
+        }
+        return false;
+      }
+
+      function winLine(bb, m) {
+        var shifts = [1n, 7n, 8n, 6n];
+        for (var i = 0; i < shifts.length; i++) {
+          var s = shifts[i], line = [m], x = (m << s) & BOARD_MASK;
+          while (x !== 0n && (bb & x) !== 0n) { line.push(x); x = (x << s) & BOARD_MASK; }
+          x = m >> s;
+          while (x !== 0n && (bb & x) !== 0n) { line.unshift(x); x >>= s; }
+          if (line.length >= 4) return line.map(bitIndex);
+        }
+        return [];
+      }
+
+      function setStatus(text) { statusEl.textContent = text; }
+
+      function boardLabel() {
+        var lines = [];
+        for (var r = HEIGHT - 1; r >= 0; r--) {
+          var line = '';
+          for (var c = 0; c < WIDTH; c++) {
+            var bit = posBit(c, r);
+            line += (state.me & bit) ? 'Y' : (state.opp & bit) ? 'A' : '.';
+          }
+          lines.push(line);
+        }
+        return 'Connect 4 board, top row first. Y is your counter, A is the AI counter, dot is empty: ' + lines.join(' ');
+      }
+
+      function render() {
+        for (var i = 0; i < cells.length; i++) {
+          var cell = cells[i], cls = 'c4-cell';
+          if ((state.me & cell.bit) !== 0n) cls += ' you';
+          else if ((state.opp & cell.bit) !== 0n) cls += ' ai';
+          if (winningCells.has(cell.index)) cls += ' win';
+          cell.el.className = cls;
+        }
+        var canMove = !thinking && !gameOver;
+        for (var c = 0; c < WIDTH; c++) {
+          var full = state.heights[c] >= HEIGHT;
+          dropButtons[c].disabled = !canMove || full;
+          dropButtons[c].setAttribute('aria-label', 'Drop your counter in column ' + (c + 1) + (full ? ', column full' : ''));
+        }
+        newBtn.disabled = thinking;
+        undoBtn.disabled = thinking || history.length === 0;
+        firstBtn.disabled = thinking;
+        levelEl.disabled = thinking;
+        firstBtn.setAttribute('aria-pressed', aiStarts ? 'true' : 'false');
+        firstBtn.innerHTML = aiStarts
+          ? '<i class="fa-solid fa-user" aria-hidden="true"></i> You start'
+          : '<i class="fa-solid fa-robot" aria-hidden="true"></i> AI starts';
+        board.setAttribute('aria-label', boardLabel());
+      }
+
+      function releaseWorkerUrl() {
+        if (workerUrl) { URL.revokeObjectURL(workerUrl); workerUrl = null; }
+      }
+
+      function ensureAi() {
+        if (!aiSource || aiWorker || !window.Worker || !window.Blob || !window.URL || !URL.createObjectURL) return;
+        try {
+          workerUrl = URL.createObjectURL(new Blob([aiSource], { type: 'text/javascript' }));
+          aiWorker = new Worker(workerUrl);
+          aiWorker.onmessage = function (e) { handleAiReply(e.data); };
+          aiWorker.onerror = function () {
+            releaseWorkerUrl();
+            if (aiWorker) { aiWorker.terminate(); aiWorker = null; }
+            if (thinking && pendingPayload) {
+              var payload = pendingPayload;
+              pendingPayload = null;
+              runAiFallback(payload);
+            }
+          };
+        } catch (err) {
+          releaseWorkerUrl();
+          aiWorker = null;
+        }
+      }
+
+      function runAiFallback(payload) {
+        if (!aiSource) {
+          thinking = false;
+          setStatus('The AI engine is unavailable.');
+          render();
+          return;
+        }
+        var captured = null;
+        var fakeSelf = { postMessage: function (msg) { captured = msg; } };
+        new Function('self', aiSource)(fakeSelf);
+        if (fakeSelf.onmessage) fakeSelf.onmessage({ data: payload });
+        handleAiReply(captured);
+      }
+
+      function askAi(id) {
+        var payload = {
+          me: state.me.toString(),
+          opp: state.opp.toString(),
+          heights: state.heights.slice(),
+          budget: parseInt(levelEl.value, 10) || 700,
+          gameId: id
+        };
+        pendingPayload = payload;
+        ensureAi();
+        if (aiWorker) aiWorker.postMessage(payload);
+        else runAiFallback(payload);
+      }
+
+      function handleAiReply(reply) {
+        if (!reply || reply.gameId !== gameId || !thinking) return;
+        pendingPayload = null;
+        releaseWorkerUrl();
+        thinking = false;
+        if (typeof reply.col !== 'number' || reply.col < 0 || reply.col >= WIDTH || state.heights[reply.col] >= HEIGHT) {
+          setStatus('The AI could not calculate a reply. Please try again.');
+          render();
+          return;
+        }
+        searchDepth = reply.depth || 0;
+        searchNodes = reply.nodes || 0;
+        var wasOpening = aiOpening;
+        if (wasOpening) {
+          history.push({ me: state.me, opp: state.opp, heights: state.heights.slice() });
+          aiOpening = false;
+        }
+        var aiBit = moveBit(reply.col, state.heights[reply.col]);
+        state.opp |= aiBit;
+        state.heights[reply.col]++;
+        if (finishIfOver(state.opp, aiBit, 'AI wins.')) return;
+        var detail = searchDepth
+          ? 'searched ' + searchDepth + ' plies / ' + searchNodes.toLocaleString() + ' nodes'
+          : 'direct threat response';
+        setStatus((wasOpening ? 'AI opened' : 'AI played') + ' in column ' + (reply.col + 1) + ' (' + detail + '). Your move.');
+        render();
+      }
+
+      function finishDraw() {
+        gameOver = true;
+        setStatus('Draw — the board is full. Press “New game” to play again.');
+        render();
+      }
+
+      function finishIfOver(bb, bit, winText) {
+        if (wins(bb, bit)) {
+          winningCells = new Set(winLine(bb, bit));
+          gameOver = true;
+          setStatus(winText + ' Press “New game” to play again.');
+          render();
+          return true;
+        }
+        if (state.heights.every(function (h) { return h >= HEIGHT; })) {
+          finishDraw();
+          return true;
+        }
+        return false;
+      }
+
+      function playUser(col) {
+        if (thinking || gameOver || col < 0 || col >= WIDTH || state.heights[col] >= HEIGHT) return;
+        history.push({ me: state.me, opp: state.opp, heights: state.heights.slice() });
+        var bit = moveBit(col, state.heights[col]);
+        state.me |= bit;
+        state.heights[col]++;
+        if (finishIfOver(state.me, bit, 'You win!')) return;
+        thinking = true;
+        setStatus('AI is choosing its optimal reply…');
+        render();
+        window.setTimeout(function () { askAi(gameId); }, 260);
+      }
+
+      function reset(message) {
+        gameId++;
+        state = { me: 0n, opp: 0n, heights: [0, 0, 0, 0, 0, 0, 0] };
+        history = [];
+        thinking = false;
+        gameOver = false;
+        winningCells = new Set();
+        searchDepth = 0;
+        searchNodes = 0;
+        aiOpening = false;
+        setStatus(message || (aiStarts ? 'AI will open — watch the first column.' : 'Your move — choose a column.'));
+        if (aiStarts) {
+          thinking = true;
+          aiOpening = true;
+        }
+        render();
+        if (aiStarts) window.setTimeout(function () { askAi(gameId); }, 260);
+      }
+
+      function undo() {
+        if (thinking || history.length === 0) return;
+        var prev = history.pop();
+        gameId++;
+        state.me = prev.me;
+        state.opp = prev.opp;
+        state.heights = prev.heights;
+        winningCells = new Set();
+        gameOver = false;
+        aiOpening = false;
+        searchDepth = 0;
+        searchNodes = 0;
+        setStatus('Rewound to the previous position — choose a column.');
+        render();
+      }
+
+      function buildBoard() {
+        for (var r = HEIGHT - 1; r >= 0; r--) {
+          for (var c = 0; c < WIDTH; c++) {
+            var el = document.createElement('div');
+            el.className = 'c4-cell';
+            el.setAttribute('aria-hidden', 'true');
+            board.appendChild(el);
+            cells.push({ el: el, col: c, row: r, bit: posBit(c, r), index: c * STRIDE + r });
+          }
+        }
+        for (var col = 0; col < WIDTH; col++) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'c4-drop';
+          btn.dataset.col = String(col);
+          btn.innerHTML = '<i class="fa-solid fa-arrow-down" aria-hidden="true"></i>';
+          btn.addEventListener('click', function () { playUser(parseInt(this.dataset.col, 10)); });
+          dropRow.appendChild(btn);
+          dropButtons.push(btn);
+        }
+      }
+
+      buildBoard();
+
+      dropRow.addEventListener('keydown', function (e) {
+        var current = dropButtons.indexOf(document.activeElement);
+        if (current < 0) return;
+        var target = -1, n, i;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          var dir = e.key === 'ArrowRight' ? 1 : -1;
+          for (n = 0; n < WIDTH; n++) {
+            i = (current + dir * (n + 1) + WIDTH * 2) % WIDTH;
+            if (!dropButtons[i].disabled) { target = i; break; }
+          }
+        } else if (e.key === 'Home' || e.key === 'End') {
+          var start = e.key === 'Home' ? 0 : WIDTH - 1;
+          var step = e.key === 'Home' ? 1 : -1;
+          for (n = 0; n < WIDTH; n++) {
+            i = (start + step * n + WIDTH) % WIDTH;
+            if (!dropButtons[i].disabled) { target = i; break; }
+          }
+        } else {
+          return;
+        }
+        e.preventDefault();
+        if (target >= 0) dropButtons[target].focus();
+      });
+
+      newBtn.addEventListener('click', function () { if (!thinking) reset('New game — your move. Choose a column.'); });
+      undoBtn.addEventListener('click', undo);
+      firstBtn.addEventListener('click', function () {
+        if (thinking) return;
+        aiStarts = !aiStarts;
+        reset(aiStarts
+          ? 'AI will move first — watch the opening column.'
+          : 'You will move first — column 4 is the theory-optimal opening.');
+      });
+      reset();
     })();
   </script>
 </body>

@@ -127,6 +127,20 @@ body.cosmos-off #particle-canvas, body.cosmos-off #portal-canvas { display: none
 .clock-label { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 .clock-label i { color: var(--accent); font-size: 1.1rem; }
 .clock-label span { color: var(--text-main); font-weight: 600; margin-right: 0.25rem; }
+.market-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: -0.35rem 0 0.9rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(15,23,42,0.5); }
+.market-label { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+.market-label i { color: var(--accent); font-size: 1rem; }
+.market-label span { color: var(--text-main); font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+.market-pause { background: none; border: none; padding: 0 0.2rem; font-size: 0.8rem; color: #cbd5e1; cursor: pointer; display: inline-flex; align-items: center; transition: color 0.2s ease; }
+.market-pause:hover:not(:disabled) { color: var(--accent); }
+.market-pause:disabled { opacity: 0.45; cursor: default; }
+.market-widget { flex: 1 1 320px; min-width: 0; height: 84px; overflow: hidden; border-radius: 8px; }
+.market-widget tv-ticker-tape { display: block; width: 100%; height: 100%; }
+.market-link { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; padding: 0.35rem 0.65rem; border: 1px solid var(--border-subtle); border-radius: 999px; color: var(--accent); font-size: 0.78rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.market-link:hover { border-color: var(--accent); text-decoration: underline; }
+.market-note { flex: 1 1 100%; font-size: 0.68rem; color: var(--text-muted); }
+.market-note a { color: var(--accent); text-decoration: none; }
+.market-note a:hover { text-decoration: underline; }
 #yourcity-pill { cursor: pointer; }
 .city-dropdown { display: none; position: absolute; z-index: 100; background: #0b1020; border: 1px solid var(--border-subtle); border-radius: 12px; max-height: 220px; overflow-y: auto; padding: 0.3rem 0; min-width: 160px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
 .city-dropdown.visible { display: block; }
@@ -179,7 +193,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media print {
   #particle-canvas, #portal-canvas, .back-to-top, .cosmos-btn, .skip-link,
   .copy-btn, .ticker-pause, .ticker-refresh-btn, .ticker-speed-wrap,
-  .city-dropdown { display: none !important; }
+  .city-dropdown, .market-row { display: none !important; }
   body { background: #fff; color: #000; }
   .page-shell, .tool-card, .section-intro, .info-banner, .chatbot-list li,
   .news-ticker, .clock-pill { background: #fff !important; border-color: #ccc !important; box-shadow: none !important; }
@@ -245,7 +259,7 @@ input { field-sizing: content; }
   .tool-card { border-width: 2px; }
 }
 @media (forced-colors: active) {
-  .tool-card, .tool-badge, .section-intro, .info-banner, .chatbot-list li, .news-ticker, .clock-pill, .city-dropdown { border: 1px solid CanvasText; }
+  .tool-card, .tool-badge, .section-intro, .info-banner, .chatbot-list li, .news-ticker, .clock-pill, .city-dropdown, .market-row { border: 1px solid CanvasText; }
   .tool-badge.free, .tool-badge.local, .tool-badge.advanced, .tool-badge.guide { background: Canvas; color: CanvasText; }
 }
 .noscript-notice { margin: 1rem auto; max-width: 640px; padding: 0.9rem 1.1rem; border-radius: 12px; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.35); color: var(--text-main); font-size: 0.85rem; line-height: 1.5; }
@@ -309,7 +323,7 @@ input { field-sizing: content; }
     })();
   </script>
   <a href="#main-content" class="skip-link">Skip to content</a>
-  <noscript><div class="noscript-notice" role="note">Some features on this page (live clocks, news tickers, and background effects) require JavaScript to work fully.</div></noscript>
+  <noscript><div class="noscript-notice" role="note">Some features on this page (live clocks, market index quotes, news tickers, and background effects) require JavaScript to work fully.</div></noscript>
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <main id="main-content" class="page-shell" tabindex="-1">
     <section class="hero">
@@ -328,6 +342,74 @@ input { field-sizing: content; }
           <div class="clock-pill" id="yourcity-pill" role="button" tabindex="0" aria-haspopup="listbox" aria-controls="city-dropdown" aria-expanded="false" aria-label="Choose your city" title="Choose your city"><span class="clock-pill-label" id="yourcity-label">Select City</span> <span id="date-yourcity" class="clock-pill-date" aria-hidden="true"></span> <span id="clock-yourcity" class="clock-pill-time" aria-hidden="true"></span> <span id="icon-yourcity" class="clock-pill-icon" aria-hidden="true"></span></div>
         </div>
         <div id="city-dropdown" class="city-dropdown" role="listbox" aria-label="Choose a city"></div>
+        <div class="market-row" role="region" aria-label="Market quotes" aria-live="off">
+          <div class="market-label"><i aria-hidden="true" class="fa-solid fa-chart-line"></i><span>Markets</span><button type="button" class="market-pause" id="marketPause" aria-label="Pause market ticker" aria-pressed="false" title="Pause market ticker"><i class="fa-solid fa-pause" aria-hidden="true"></i></button></div>
+          <div class="market-widget">
+            <tv-ticker-tape symbols="FOREXCOM:UKXGBP,FOREXCOM:XAUUSD,FOREXCOM:XAGUSD" theme="dark" direction="horizontal"></tv-ticker-tape>
+          </div>
+          <a class="market-link" href="https://www.tradingview.com/symbols/SPX/" target="_blank" rel="noopener noreferrer" aria-label="Open S&amp;P 500 chart on TradingView"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i><span>S&amp;P 500</span></a>
+          <div class="market-note">Indicative quotes by <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">TradingView</a>; may be delayed and can differ from official prices. The FTSE 100 is a CFD proxy and metals are spot CFD quotes. The S&amp;P 500 is shown as a link because TradingView restricts its index data in free widgets. <a href="https://www.tradingview.com/symbols/FOREXCOM-UKXGBP/" target="_blank" rel="noopener noreferrer">FTSE 100 proxy</a> &middot; <a href="https://www.tradingview.com/symbols/FOREXCOM-XAUUSD/" target="_blank" rel="noopener noreferrer">Gold</a> &middot; <a href="https://www.tradingview.com/symbols/FOREXCOM-XAGUSD/" target="_blank" rel="noopener noreferrer">Silver</a><noscript> quotes require JavaScript.</noscript></div>
+        </div>
+        <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js?v=3"></script>
+        <script>
+          (function () {
+            var STORAGE_KEY = 'ai-playground.index.market-paused';
+            var btn = document.getElementById('marketPause');
+            var reducedQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+            var reduced = !!(reducedQuery && reducedQuery.matches);
+            var userPaused = false;
+            var onScreen = true;
+            var el = null;
+
+            try { userPaused = localStorage.getItem(STORAGE_KEY) === 'true'; } catch (e) {}
+
+            // The legacy ticker scrolled at 40 px/s; 10 px/s is one quarter of that.
+            function apply() {
+              if (el) {
+                el._speed = 10;
+                el.disableScroll = reduced || !onScreen || userPaused;
+              }
+              if (!btn) return;
+              var paused = reduced || userPaused;
+              var label = reduced ? 'Market ticker paused by reduced-motion setting' : (paused ? 'Resume market ticker' : 'Pause market ticker');
+              btn.setAttribute('aria-pressed', String(paused));
+              btn.setAttribute('aria-label', label);
+              btn.title = label;
+              btn.disabled = reduced;
+              var icon = btn.querySelector('i');
+              if (icon) icon.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+            }
+
+            function init() {
+              el = document.querySelector('.market-widget tv-ticker-tape');
+              if (!el) return;
+              apply();
+              if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                  onScreen = entries[0].isIntersecting;
+                  apply();
+                }, { threshold: 0 }).observe(el);
+              }
+            }
+
+            if (btn) {
+              btn.addEventListener('click', function () {
+                if (reduced) return;
+                userPaused = !userPaused;
+                try { localStorage.setItem(STORAGE_KEY, String(userPaused)); } catch (e) {}
+                apply();
+              });
+            }
+            if (reducedQuery) {
+              var onMotionChange = function (e) { reduced = e.matches; apply(); };
+              if (reducedQuery.addEventListener) reducedQuery.addEventListener('change', onMotionChange);
+              else if (reducedQuery.addListener) reducedQuery.addListener(onMotionChange);
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+            if (window.customElements && customElements.whenDefined) customElements.whenDefined('tv-ticker-tape').then(init);
+          })();
+        </script>
         <div class="news-label"><i aria-hidden="true" class="fa-regular fa-newspaper"></i><span>News</span><button type="button" class="ticker-pause" data-ticker="tickerWorld" title="Pause/Play" aria-label="Pause news ticker" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" class="ticker-refresh-btn" data-ticker="tickerWorld" title="Refresh feed" aria-label="Refresh news ticker"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button><span class="ticker-speed-wrap"><input type="range" class="ticker-speed" data-ticker="tickerWorld" min="0.05" max="1.2" step="0.05" value="0.35" aria-label="News ticker speed"><span class="ticker-speed-label" aria-hidden="true">speed</span><button type="button" class="ticker-speed-reset" data-ticker="tickerWorld" title="Reset speed" aria-label="Reset ticker speed"><i aria-hidden="true" class="fa-solid fa-rotate-left"></i></button></span></div>
         <div class="news-ticker" id="tickerWorld" role="region" aria-label="News headlines" aria-live="off" aria-busy="true">
           <div class="news-ticker-grad top" aria-hidden="true"></div>
@@ -409,7 +491,7 @@ opencode</code><button type="button" class="copy-btn" title="Copy" aria-label="C
             <li>llama.cpp — A high-performance C++ engine for running LLMs locally. Very flexible and very fast.
               <span style="margin-left:auto;display:flex;gap:0.5rem;flex-shrink:0;">
                 <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" class="btn-open">GitHub <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                <a href="llamacppquickstart.html" class="btn-open btn-open-ghost">Quickstart <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://redorangegreen.github.io/ai/llamacppquickstart.html" target="_blank" rel="noopener noreferrer" class="btn-open btn-open-ghost">Quickstart <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </span>
             </li>
           </ul>
@@ -421,7 +503,7 @@ opencode</code><button type="button" class="copy-btn" title="Copy" aria-label="C
         <div class="section-heading-main"><i aria-hidden="true" class="fa-solid fa-mobile-screen-button"></i><h2 id="generated-apps-heading">Generated Apps</h2></div>
       </header>
       <ul class="chatbot-list" aria-label="Generated apps">
-        <li><a href="totp.html">TOTP</a> &mdash; Time-based one-time passwords (TOTP), compatible with Google Authenticator. Enter a Base32 secret and get the current code.</li>
+        <li><a href="https://redorangegreen.github.io/ai/totp.html" target="_blank" rel="noopener noreferrer">TOTP</a> &mdash; Time-based one-time passwords (TOTP), compatible with Google Authenticator. Enter a Base32 secret and get the current code.</li>
       </ul>
     </section>
     <section class="reveal" aria-labelledby="agent-human-studies-heading">
@@ -602,6 +684,30 @@ opencode</code><button type="button" class="copy-btn" title="Copy" aria-label="C
         return fetch(url);
       }
 
+      /* RSS feeds often return HTML entities (&amp;, &#8217;, &quot;) in titles.
+         Decode them into characters before display; textContent still prevents markup injection. */
+      var namedEntities = {
+        amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0',
+        ndash: '\u2013', mdash: '\u2014', lsquo: '\u2018', rsquo: '\u2019',
+        ldquo: '\u201c', rdquo: '\u201d', hellip: '\u2026', trade: '\u2122',
+        reg: '\u00ae', copy: '\u00a9'
+      };
+      function decodeEntities(value) {
+        if (typeof value !== 'string') return '';
+        if (value.indexOf('&') === -1) return value;
+        return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, function (match, code) {
+          if (code.charAt(0) === '#') {
+            var point = code.charAt(1).toLowerCase() === 'x'
+              ? parseInt(code.slice(2), 16)
+              : parseInt(code.slice(1), 10);
+            if (!isFinite(point) || point < 0 || point > 0x10ffff) return match;
+            try { return String.fromCodePoint(point); } catch (e) { return match; }
+          }
+          var name = code.toLowerCase();
+          return Object.prototype.hasOwnProperty.call(namedEntities, name) ? namedEntities[name] : match;
+        });
+      }
+
       function createTicker(containerId, feeds) {
         var container = document.getElementById(containerId);
         if (!container) return;
@@ -618,7 +724,7 @@ opencode</code><button type="button" class="copy-btn" title="Copy" aria-label="C
           results.forEach(function (result) {
             var headingEl = document.createElement('div');
             headingEl.className = 'news-ticker-heading';
-            headingEl.textContent = result.heading;
+            headingEl.textContent = decodeEntities(result.heading);
             frag.appendChild(headingEl);
 
             result.items.sort(function (a, b) { return new Date(b.pubDate) - new Date(a.pubDate); });
@@ -635,12 +741,13 @@ opencode</code><button type="button" class="copy-btn" title="Copy" aria-label="C
               el.href = link.href;
               el.target = '_blank';
               el.rel = 'noopener noreferrer';
-              el.setAttribute('aria-label', 'Open news story: ' + item.title);
+              var storyTitle = decodeEntities(item.title);
+              el.setAttribute('aria-label', 'Open news story: ' + storyTitle);
 
               var titleSpan = document.createElement('span');
               titleSpan.className = 'ni-title';
-              titleSpan.textContent = item.title;
-              titleSpan.title = item.title;
+              titleSpan.textContent = storyTitle;
+              titleSpan.title = storyTitle;
 
               var timeSpan = document.createElement('span');
               timeSpan.className = 'ni-time';
