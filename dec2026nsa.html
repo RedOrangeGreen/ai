@@ -10,17 +10,35 @@
   <meta name="author" content="AI Playground" />
   <link rel="canonical" href="https://redorangegreen.github.io/ai/dec2026nsa.html" />
   <title>December 2026 NSA Crypto Notice, Possible Reasons For Release — AI Playground</title>
-  <meta name="description" content="Context, public signals, and educated hypotheses around the December 2026 cryptography urgency: post-quantum migration, NIST PQC standards, Cloudflare's accelerated timeline, and possible AI-related cryptanalysis scenarios." />
+  <meta name="description" content="Context, public signals, and educated hypotheses around the December 2026 cryptography urgency: post-quantum migration, NIST PQC standards, the NSA/NCSC disclosure, and the Bitcoin and crypto market reaction. Updated 5 December 2026." />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="December 2026 NSA Crypto Notice, Possible Reasons For Release" />
-  <meta property="og:description" content="Public clues, verified post-quantum context, and educated hypotheses around the December 2026 cryptography urgency." />
+  <meta property="og:description" content="Public clues, verified post-quantum context, and educated hypotheses around the December 2026 cryptography urgency, updated with the crypto market reaction." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="AI Playground" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://redorangegreen.github.io/ai/dec2026nsa.html" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="article:published_time" content="2026-12-03T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-05T00:00:00+00:00" />
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp?width=1200" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="December 2026 NSA Crypto Notice, Possible Reasons For Release" />
-  <meta name="twitter:description" content="Public clues, verified post-quantum context, and educated hypotheses around the December 2026 cryptography urgency." />
+  <meta name="twitter:description" content="Public clues, verified post-quantum context, and educated hypotheses around the December 2026 cryptography urgency, updated with the crypto market reaction." />
+  <meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp?width=1200" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "December 2026 NSA Crypto Notice, Possible Reasons For Release",
+    "description": "Context, public signals, and educated hypotheses around the December 2026 cryptography urgency, including the official scope of the disclosure and the Bitcoin and crypto market reaction.",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-05",
+    "author": { "@type": "Organization", "name": "AI Playground" },
+    "publisher": { "@type": "Organization", "name": "AI Playground" },
+    "mainEntityOfPage": "https://redorangegreen.github.io/ai/dec2026nsa.html",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp?width=1200"
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" onload="this.onload=null;this.rel='stylesheet'" />
@@ -57,6 +75,20 @@
       font-size: clamp(2rem,3vw + 1rem,2.8rem); font-weight: 700;
       letter-spacing: -0.03em; margin-bottom: 0.4rem;
     }
+    .top-summary {
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin: 0.25rem 0 1.2rem;
+      padding: 0.9rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: rgba(56,189,248,0.08);
+      color: var(--text-main);
+      text-wrap: balance;
+    }
+    .top-summary span { color: var(--accent); }
     .hero-title span {
       background: linear-gradient(120deg,#22c55e,#38bdf8,#a855f7);
       -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -66,6 +98,44 @@
     .investigation-date { color: var(--text-muted); font-size: 0.82rem; margin: 0 0 0.45rem; display: flex; align-items: center; gap: 0.4rem; }
     .investigation-date i { color: var(--accent); font-size: 0.8rem; }
     .hero-subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.5rem; line-height: 1.6; }
+    h2[id], h3[id] { scroll-margin-top: 1rem; }
+    .toc {
+      margin: 0 0 1.5rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: rgba(15,23,42,0.6);
+    }
+    .toc-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .toc-title i { color: var(--accent); }
+    .toc-list {
+      margin: 0;
+      padding-left: 0;
+      list-style-position: inside;
+      columns: 2;
+      column-gap: 2rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .toc-list li { break-inside: avoid; margin: 0 0 0.35rem; }
+    .toc-list a { color: var(--text-muted); text-decoration: none; }
+    .toc-list a:hover { color: var(--accent); text-decoration: underline; }
+    .back-top { margin: 1.75rem 0 0; text-align: right; font-size: 0.82rem; }
+    .back-top a { color: var(--text-muted); text-decoration: none; }
+    .back-top a:hover { color: var(--accent); }
+    @media (max-width: 640px) {
+      .toc-list { columns: 1; }
+    }
     .card {
       padding: 1.4rem 1.6rem; border-radius: var(--radius-lg);
       background: rgba(15,23,42,0.96); border: 1px solid var(--border-subtle);
@@ -202,12 +272,13 @@
     }
     @media print {
       body { background: #fff !important; color: #111 !important; }
-      .btn-back, footer.site-footer { display: none !important; }
-      .card, .meta-tag, .notice-quote, .figure-card {
+      .btn-back, footer.site-footer, .toc, .back-top { display: none !important; }
+      .card, .meta-tag, .notice-quote, .figure-card, .top-summary {
         background: #fff !important; color: #111 !important;
         border-color: #ccc !important; box-shadow: none !important;
       }
-      .hero-subtitle, .card-sub, .meta-tag, .clue-list, .detail-list, .ref-list, .notice-quote footer, .data-table td, .figure-card figcaption, .source-note {
+      .top-summary { border-left-color: #999 !important; }
+      .hero-subtitle, .card-sub, .meta-tag, .clue-list, .detail-list, .ref-list, .notice-quote footer, .data-table td, .figure-card figcaption, .source-note, .top-summary, .top-summary span {
         color: #111 !important;
       }
       .data-table th { color: #111 !important; }
@@ -241,8 +312,11 @@
       </a>
     </div>
 
+    <p class="top-summary">A flaw in some data encryption found via AI research; demonstrated, not practical<br>Cryptocurrency unaffected; no immediate threat to everyday users</p>
+
     <h1 class="hero-title"><span>December 2026 NSA Crypto Notice, Possible Reasons For Release</span></h1>
     <p class="investigation-date"><i aria-hidden="true" class="fa-regular fa-calendar"></i> Date of investigation: <time datetime="2026-12-03">Thursday, 3 December 2026</time></p>
+    <p class="investigation-date"><i aria-hidden="true" class="fa-solid fa-rotate"></i> Last updated: <time datetime="2026-12-05">Friday, 5 December 2026</time></p>
     <p class="hero-subtitle">Public clues, verified post-quantum context, and educated hypotheses around an urgent call to migrate encrypted systems to post-quantum &mdash; or &ldquo;post-AI&rdquo; &mdash; standards. Classified briefing details are not public; this page separates speculation from verifiable signals.</p>
 
     <div class="meta-row" aria-label="Page metadata">
@@ -250,7 +324,29 @@
       <span class="meta-tag"><i aria-hidden="true" class="fa-solid fa-robot"></i> AI impact</span>
       <span class="meta-tag"><i aria-hidden="true" class="fa-solid fa-clock"></i> Migration urgency</span>
       <span class="meta-tag"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> Hypotheses labeled</span>
+      <span class="meta-tag"><i aria-hidden="true" class="fa-solid fa-pen-to-square"></i> Updated 5 Dec 2026</span>
     </div>
+
+    <p class="source-note" style="margin:-0.5rem 0 1.4rem;"><i aria-hidden="true" class="fa-solid fa-circle-info" style="color:var(--accent);margin-right:0.35rem;"></i><strong>Update, <time datetime="2026-12-05">5 December 2026</time>:</strong> added the crypto market reaction (Adam Back and CZ) and the officially reported scope of the disclosure, including what it does and does not involve. The headline summarises public reporting; classified technical details remain unconfirmed.</p>
+
+    <nav class="toc" aria-labelledby="toc-heading">
+      <h2 class="toc-title" id="toc-heading"><i aria-hidden="true" class="fa-solid fa-list-ul"></i> On this page</h2>
+      <ol class="toc-list">
+        <li><a href="#nsa-warning-heading">NSA warning release summary</a></li>
+        <li><a href="#quote-heading">Key quote</a></li>
+        <li><a href="#issue-heading">Issue believed to be in existing algorithms</a></li>
+        <li><a href="#context-heading">Context and clues</a></li>
+        <li><a href="#verified-heading">Verified public signals</a></li>
+        <li><a href="#scenarios-heading">Three realistic technical scenarios</a></li>
+        <li><a href="#scenario-1-heading">AI-found math shortcut</a></li>
+        <li><a href="#scenario-2-heading">Harvest-now, decrypt-later</a></li>
+        <li><a href="#scenario-3-heading">Implementation-layer flaw</a></li>
+        <li><a href="#rule-out-heading">What we can rule out</a></li>
+        <li><a href="#actions-heading">Practical migration priorities</a></li>
+        <li><a href="#bitcoin-heading">Bitcoin and cryptocurrency</a></li>
+        <li><a href="#refs-heading">References &amp; further reading</a></li>
+      </ol>
+    </nav>
 
     <section class="card" aria-labelledby="nsa-warning-heading">
       <h2 class="card-title" id="nsa-warning-heading"><i aria-hidden="true" class="fa-solid fa-building-shield"></i> NSA Warning Release Summary</h2>
@@ -276,13 +372,32 @@
       <p class="source-note">The quote is presented here as reported public commentary. The underlying briefing content has not been publicly disclosed.</p>
     </section>
 
+    <section class="card verified" aria-labelledby="issue-heading">
+      <h2 class="card-title" id="issue-heading"><i aria-hidden="true" class="fa-solid fa-bug" style="color:#fbbf24;"></i> Issue Believed To Be In Existing Algorithms Not Used By Cryptocurrency</h2>
+      <p class="card-sub">The precise mathematical formulas at the centre of the disclosure remain classified. Even so, British and US officials, together with reporting from the <em>Financial Times</em> and <em>The New York Times</em>, have narrowed down what the discoveries are &mdash; and what they are not. The emerging picture is a serious, national-security-level flaw in algorithms <strong>currently in use</strong>, not a universal break of the internet&rsquo;s core encryption.</p>
+      <ul class="detail-list" aria-label="Confirmed and reported scope of the disclosure">
+        <li><strong>Valid flaws in existing algorithms.</strong> NCSC Chief Technology Officer Ollie Whitehouse confirmed on December 3 that the classified US disclosure is &ldquo;new&rdquo; and &ldquo;valid&rdquo;, and relates to cryptographic algorithms &ldquo;currently in use&rdquo; across digital infrastructure.</li>
+        <li><strong>A national-security-level capability, not a criminal tool.</strong> Whitehouse stated that the findings pose &ldquo;no immediate threat&rdquo; to everyday users or bank accounts. Exploiting them would not be feasible for cybercriminals and would remain strictly within &ldquo;the domain of national security&rdquo;.</li>
+        <li><strong>Serious enough for a research freeze.</strong> According to <em>The New York Times</em>, the NSA asked OpenAI and Anthropic to pause general cryptography research and confine further work to a small, cleared team coordinating directly with the agency. OpenAI Chief Research Officer Mark Chen reportedly ordered staff to stop using AI models on math problems capable of breaking encryption, warning that a breakthrough could &ldquo;melt the internet&rdquo;.</li>
+        <li><strong>Shorter timelines for classical or AI-assisted attacks.</strong> Sources briefed on the disclosures told the <em>Financial Times</em> that AI models are accelerating mathematical problem-solving in ways that could put legacy encryption at risk sooner than previously assumed &mdash; potentially without waiting for full-scale quantum computers.</li>
+      </ul>
+
+      <h3 class="card-title" style="margin-top:1.1rem;"><i aria-hidden="true" class="fa-solid fa-ban" style="color:#f87171;"></i> What the Discoveries Are Not (Ruled Out)</h3>
+      <ul class="detail-list" aria-label="What the disclosure does not involve">
+        <li><strong>Not a break of RSA-2048.</strong> Two sources familiar with the intelligence told the <em>Financial Times</em> that the findings did not compromise RSA-2048, the standard encryption protecting most web traffic and online banking.</li>
+        <li><strong>Not Anthropic&rsquo;s November 30 lattice papers.</strong> Both Ollie Whitehouse and sources speaking to the <em>Financial Times</em> confirmed that the classified discoveries are completely separate from the four theoretical papers Anthropic published earlier that week. One source told the FT that Anthropic&rsquo;s published lattice research &ldquo;was not a big deal, and it&rsquo;s getting conflated with the more serious disclosures&rdquo;.</li>
+        <li><strong>Not a flaw in the new post-quantum standards.</strong> Despite the warnings, the NSA and NCSC left their recommended NIST post-quantum standards &mdash; such as ML-KEM and ML-DSA &mdash; completely unchanged, indicating that the classified flaws do not undermine the replacement algorithms.</li>
+      </ul>
+      <p class="source-note">Summary based on NCSC statements and reporting by the <em>Financial Times</em> and <em>The New York Times</em>. The classified technical details themselves have not been published.</p>
+    </section>
+
     <section class="card disclaimer" aria-labelledby="context-heading">
       <h2 class="card-title" id="context-heading"><i aria-hidden="true" class="fa-solid fa-circle-info"></i> Context and Clues</h2>
       <p class="card-sub">The actual briefing remains classified. The scenarios below are <strong>educated hypotheses</strong> based on terminology insiders let slip, not confirmed disclosures of what was shown in the room.</p>
       <ul class="clue-list" aria-label="Public clues">
         <li><strong>NSA clue:</strong> &ldquo;American SI [super intelligence] companies have disclosed discoveries that impact the security of some cryptography currently in use.&rdquo;</li>
         <li><strong>Matthew Prince clues:</strong> &ldquo;post-quantum (maybe more appropriately called post-AI)&rdquo; and &ldquo;Assume anything that uses RSA or Elliptic Curve is affected.&rdquo;</li>
-        <li><strong>Anthropic's public disclosures:</strong> referenced as part of the public signal alongside NSA and Cloudflare comments.</li>
+        <li><strong>Anthropic&rsquo;s public disclosures:</strong> referenced as part of the public signal alongside NSA and Cloudflare comments.</li>
         <li><strong>Interpretation caution:</strong> these clues point to elevated risk and urgency, but they do not publicly identify a specific broken algorithm, exploit, or affected product.</li>
       </ul>
     </section>
@@ -322,7 +437,7 @@
         </tbody>
       </table>
       <figure class="figure-card">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp?width=960" alt="Screenshot of Cloudflare's Post-Quantum Key Agreement test page in Firefox showing X25519MLKEM768" loading="lazy" width="960" height="522" />
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp?width=960" alt="Screenshot of Cloudflare's Post-Quantum Key Agreement test page in Firefox showing X25519MLKEM768" loading="lazy" decoding="async" width="960" height="522" />
         <figcaption><strong>Real-world signal:</strong> a Cloudflare test page showing Firefox using X25519MLKEM768, a hybrid post-quantum key agreement. Image: <a href="https://commons.wikimedia.org/wiki/File:Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
       </figure>
     </section>
@@ -371,7 +486,7 @@
     <section class="card" aria-labelledby="rule-out-heading">
       <h2 class="card-title" id="rule-out-heading"><i aria-hidden="true" class="fa-solid fa-ban"></i> What We Can Rule Out</h2>
       <p class="card-sub">Even in a worst-case interpretation, the public evidence does <strong>not</strong> support a claim that there is a known, universal, push-button tool instantly draining any Bitcoin wallet or decrypting all internet traffic today. If such a capability were openly exploitable at scale, the response would likely look like emergency shutdowns, coordinated out-of-band remediation, and immediate market disruption rather than a staged migration message.</p>
-      <p class="card-sub">The more responsible reading is: <strong>risk is rising, timelines may be compressing, and migration should start now</strong>.</p>
+      <p class="card-sub">The emerging official account reinforces that boundary: RSA-2048 was not reported broken, Anthropic&rsquo;s published lattice papers were separate from the classified findings, and the NIST post-quantum standards were left unchanged. The more responsible reading is: <strong>risk is rising, timelines may be compressing, and migration should start now</strong>.</p>
     </section>
 
     <section class="card" aria-labelledby="actions-heading">
@@ -387,6 +502,31 @@
       </ul>
     </section>
 
+    <section class="card" aria-labelledby="bitcoin-heading">
+      <h2 class="card-title" id="bitcoin-heading"><i aria-hidden="true" class="fa-solid fa-coins"></i> Bitcoin and Cryptocurrency: &ldquo;Weak-Hands&rdquo; Panic, Not a Broken Protocol</h2>
+      <p class="card-sub">The December 2 advisory landed in a jittery market, and Bitcoin fell sharply as traders linked the NSA notice to rumours that the asset&rsquo;s elliptic-curve cryptography had been broken. Two prominent industry voices &mdash; Blockstream CEO Adam Back and Binance founder Changpeng Zhao (CZ) &mdash; pushed back, framing the sell-off as a fear-driven overreaction rather than a response to a technical break.</p>
+
+      <h3 class="card-title" style="margin-top:1.1rem;"><i aria-hidden="true" class="fa-solid fa-user-tie"></i> Adam Back: A Routine Planning Document, Not an Emergency</h3>
+      <p class="card-sub">Adam Back &mdash; a veteran cryptographer and Blockstream CEO, often discussed among the early &ldquo;Satoshi&rdquo; candidates &mdash; addressed the panic on X on December 2, 2026, the day the advisory was released, and again in live interviews with CoinShares and Bitcoin Magazine on December 4, 2026. His core argument: the notice is a scheduled government planning document, not evidence that Bitcoin&rsquo;s cryptography has been defeated.</p>
+      <ul class="detail-list" aria-label="Key points from Adam Back">
+        <li><strong>The table is a decade old.</strong> Much of the market chatter centred on an NSA table that omitted the 256-bit elliptic curves Bitcoin uses. Back identified it as the CNSA 1.0 list from October 2016 and called linking it to recent AI discoveries a &ldquo;reading comprehension mistake&rdquo;.</li>
+        <li><strong>The advisory was scheduled, not reactive.</strong> Back noted that the NSA was meeting a 180-day reporting deadline set by Executive Order 14412 in June 2026 to help government IT departments plan migrations. He also highlighted the joint statement from the NSA, CISA, and the Office of the National Cyber Director confirming that recent AI advances do not pose an &ldquo;immediate and widespread threat&rdquo; to current cryptography.</li>
+        <li><strong>Recent AI attacks remain theoretical.</strong> Addressing two viral papers on elliptic-curve and lattice cryptography, Back explained that both require &ldquo;galactic parameters&rdquo;. Breaking a 256-bit key with the new elliptic-curve method, he said, would require RAM chips together weighing roughly 3,000 times the mass of the solar system.</li>
+        <li><strong>Rushing upgrades creates its own risks.</strong> Back questioned the push for rapid adoption of new post-quantum standards while research into potential vulnerabilities in lattice-based mathematics is still ongoing, warning that hasty changes to key management carry their own dangers.</li>
+      </ul>
+      <p class="card-sub"><strong>Bitcoin&rsquo;s post-quantum roadmap.</strong> Back emphasised that Blockstream Research is already testing SHRINCS, a hash-based, quantum-resistant signature scheme that avoids the mathematical assumptions of lattice cryptography. He described Bitcoin&rsquo;s upgrade path as under control, with users, exchanges, and ETF custodians able to opt in to quantum-ready addresses, and draft proposals planned for January 2027.</p>
+      <p class="card-sub"><a href="https://www.youtube.com/watch?v=jFI8tHG60nM" target="_blank" rel="noopener noreferrer">Watch Adam Back give his assessment of the NSA advisory and Bitcoin&rsquo;s quantum roadmap <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+
+      <h3 class="card-title" style="margin-top:1.1rem;"><i aria-hidden="true" class="fa-solid fa-chart-line"></i> CZ and Musk: Hold Through the Drawdown</h3>
+      <p class="card-sub">Bitcoin slumped by more than 12% in a single day, dropping from roughly $53,000 to a low of about $41,000 within 24 hours. As short-term holders moved to cut losses, Binance founder Changpeng Zhao and Tesla CEO Elon Musk both publicly reaffirmed a longer-term bullish stance, sparking discussion across the market.</p>
+      <ul class="detail-list" aria-label="Key points from CZ">
+        <li><strong>Relevance outlasts price.</strong> CZ insisted that Bitcoin will remain relevant regardless of short-term price action and will eventually reach another all-time high.</li>
+        <li><strong>Patience is the edge.</strong> In his view, only investors who hold through difficult conditions &mdash; rather than panic-selling into fear &mdash; will benefit when the next high arrives; those who stay the course may eventually be regarded as the lucky ones.</li>
+        <li><strong>Read the panic correctly.</strong> The drawdown reflected FUD and forced selling by &ldquo;weak hands&rdquo;, not a failure of Bitcoin&rsquo;s underlying cryptography.</li>
+      </ul>
+      <p class="source-note">Market commentary is attributed to the named individuals and was current as of December 5, 2026. Quoted prices illustrate the reported move and may have changed since publication.</p>
+    </section>
+
     <section class="card" aria-labelledby="refs-heading">
       <h2 class="card-title" id="refs-heading"><i aria-hidden="true" class="fa-solid fa-link"></i> References &amp; Further Reading</h2>
       <p class="card-sub">Selected public sources for the verified context above. They do not confirm the classified briefing details; they provide the surrounding standards and migration landscape.</p>
@@ -398,8 +538,14 @@
         <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">NIST &mdash; Post-Quantum Cryptography Project</a></li>
         <li><a href="https://en.wikipedia.org/wiki/Post-quantum_cryptography" target="_blank" rel="noopener noreferrer">Wikipedia &mdash; Post-quantum cryptography</a> (overview; verify primary sources for critical decisions)</li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp" target="_blank" rel="noopener noreferrer">Wikimedia Commons &mdash; Cloudflare Post-Quantum Key Agreement screenshot</a></li>
+        <li>NCSC Chief Technology Officer Ollie Whitehouse &mdash; remarks on the classified disclosure (3 December 2026), as reported by UK and US media.</li>
+        <li><em>Financial Times</em> and <em>The New York Times</em> &mdash; reporting on the scope of the disclosure and the NSA&rsquo;s requests to OpenAI and Anthropic (December 2026).</li>
+        <li>Adam Back &mdash; posts on X (2 December 2026) and interviews with CoinShares and Bitcoin Magazine (4 December 2026); <a href="https://www.youtube.com/watch?v=jFI8tHG60nM" target="_blank" rel="noopener noreferrer">watch the interview</a>.</li>
+        <li>Changpeng Zhao (CZ) &mdash; public post on Bitcoin and market conditions (5 December 2026).</li>
       </ul>
     </section>
+
+    <p class="back-top"><a href="#main-content"><i aria-hidden="true" class="fa-solid fa-arrow-up"></i> Back to top</a></p>
   </main>
 
   <footer class="site-footer">

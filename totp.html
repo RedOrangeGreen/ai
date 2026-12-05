@@ -8,18 +8,37 @@
   <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Time-based one-time passwords (TOTP) compatible with Google Authenticator — enter a Base32 secret and get the current code." />
+  <meta name="author" content="AI Playground" />
+  <meta name="application-name" content="TOTP Authenticator" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="TOTP Authenticator" />
   <meta property="og:description" content="Generate Google Authenticator–compatible 6- or 8-digit codes from a Base32 secret." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Playground" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://redorangegreen.github.io/ai/totp.html" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="TOTP Authenticator" />
   <meta name="twitter:description" content="Generate Google Authenticator–compatible 6- or 8-digit codes from a Base32 secret." />
   <title>TOTP Authenticator</title>
   <link rel="canonical" href="https://redorangegreen.github.io/ai/totp.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOTP Authenticator",
+    "url": "https://redorangegreen.github.io/ai/totp.html",
+    "description": "A browser-based RFC 6238 TOTP generator compatible with Google Authenticator, supporting SHA-1, SHA-256 and SHA-512 with 6- or 8-digit codes.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any modern web browser",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "AI Playground", "url": "https://redorangegreen.github.io/ai/" }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E🔑%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" referrerpolicy="no-referrer" /></noscript>
   <style>
@@ -132,6 +151,12 @@
       margin-top: 0.5rem;
     }
     .info-note i { color: var(--accent); margin-right: 0.3rem; }
+    code {
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.9em; padding: 0.05em 0.35em; border-radius: 5px;
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.15);
+      color: #bae6fd; overflow-wrap: anywhere;
+    }
     .btn-back {
       display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem;
       color: var(--text-muted); text-decoration: none; padding: 0.35rem 0;
@@ -275,7 +300,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <noscript><div class="noscript-notice" role="note">This page requires JavaScript to render its interactive content. Please enable JavaScript to continue.</div></noscript>
+  <noscript><div class="noscript-notice" role="note">The TOTP generator needs JavaScript to run. The explanation below is still readable without it.</div></noscript>
   <main id="main-content" class="page-shell" tabindex="-1">
     <div style="margin-bottom:0.5rem;">
       <a href="index.html" class="btn-back">
@@ -290,10 +315,11 @@
       <div class="field-group">
         <label class="field-label" for="secretInput">Base32 secret</label>
         <div class="input-wrap">
-          <input type="password" id="secretInput" placeholder="e.g. JBSWY3DPEHPK3PXP" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" />
+          <input type="password" id="secretInput" placeholder="e.g. JBSWY3DPEHPK3PXP" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" aria-describedby="secretHint" />
           <button class="eye-btn" id="toggleSecret" title="Show secret" type="button" aria-label="Show secret"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
           <button class="paste-btn" id="pasteSecret" title="Paste from clipboard" type="button"><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Paste</button>
         </div>
+        <p class="setting-hint" id="secretHint">Accepts a Base32 key or a full <code>otpauth://</code> URI. When a URI is used, its period, digits and algorithm are applied automatically.</p>
       </div>
       <div class="field-group">
         <div class="settings-row">
@@ -322,17 +348,17 @@
         </div>
         <p class="setting-hint">Use the algorithm your service specifies &mdash; SHA-1 is the default for Google Authenticator and most others. Changing it recalculates the code immediately.</p>
         <label class="remember-row" title="Stores your secret in this browser's localStorage — only check on a device you trust.">
-          <input type="checkbox" id="rememberSecret" />
+          <input type="checkbox" id="rememberSecret" aria-describedby="rememberHint" />
           <span>Remember secret on this device</span>
         </label>
-        <p class="remember-hint">⚠ Your secret is stored in this browser's localStorage (it is never sent anywhere). Only check this on a device you trust — anyone with access to this browser could see the stored secret and generate your codes.</p>
+        <p class="remember-hint" id="rememberHint">⚠ Your secret is stored in this browser's localStorage (it is never sent anywhere). Only check this on a device you trust — anyone with access to this browser could see the stored secret and generate your codes.</p>
       </div>
       <div class="btn-row">
         <button class="btn btn-ghost" id="demoBtn" type="button">
-          <i class="fa-solid fa-flask"></i> Load demo secret
+          <i class="fa-solid fa-flask" aria-hidden="true"></i> Load demo secret
         </button>
         <button class="btn btn-ghost" id="clearBtn" type="button">
-          <i class="fa-solid fa-trash-can"></i> Clear
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Clear
         </button>
       </div>
       <div id="statusMsg" class="status-msg" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -365,6 +391,7 @@
         <p style="margin:0 0 0.5rem;"><strong style="color:var(--text-main);">Standard, not proprietary</strong> — this implements RFC&nbsp;6238 TOTP with HMAC-SHA-1 (the default used by Google Authenticator, Microsoft Authenticator and most other apps), and also supports HMAC-SHA-256 and HMAC-SHA-512 for services that require them. A secret added here produces identical codes to the same secret in those apps.</p>
         <p style="margin:0 0 0.5rem;"><strong style="color:var(--text-main);">Base32 secret</strong> — services usually show it as a QR code; "enter this key" reveals the text form (characters A–Z and 2–7).</p>
         <p style="margin:0 0 0.5rem;"><strong style="color:var(--text-main);">30-second window</strong> — the code changes every 30 seconds (adjustable). The ring shows time left; wait for it to empty for a fresh code.</p>
+        <p style="margin:0 0 0.5rem;"><strong style="color:var(--text-main);">Clock accuracy</strong> — TOTP depends on your device clock matching the service&rsquo;s clock. If valid-looking codes are rejected, enable automatic date and time synchronisation (NTP) and try again.</p>
         <p style="margin:0 0 0.5rem;"><strong style="color:var(--text-main);">No secret is uploaded</strong> — hashing happens in this page and your secret is never sent to a server. Interface icons are loaded from a CDN, so an internet connection is needed for those; if you save the secret, it stays only in this browser's storage.</p>
         <p style="margin:0;"><strong style="color:var(--text-main);">Security</strong> — a secret is the same as a password. Only use this on a trusted, private device, and keep a backup (Google Authenticator lets you export / transfer accounts).</p>
       </div>
@@ -375,7 +402,7 @@
     </footer>
   </main>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
   <script>
   (function() {
@@ -786,11 +813,18 @@
     }
 
     function saveIfRemembered() {
-      if (rememberChk.checked && secretBytes) {
-        try { localStorage.setItem(STORAGE_KEY, normalizeSecret(secretInput.value)); } catch (e) {}
-      } else {
+      if (!rememberChk.checked || !secretBytes) {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        return;
       }
+      var payload = {
+        v: 1,
+        secret: normalizeSecret(secretInput.value),
+        period: periodSelect.value,
+        digits: digitsSelect.value,
+        algorithm: algorithmSelect.value
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
     }
 
     secretInput.addEventListener('input', function() {
@@ -810,11 +844,13 @@
       lastCodeWindow = -1;
       if (secretBytes) { tick(); showStatus('info', 'Period set to ' + periodSelect.value + 's.'); }
       else tick();
+      saveIfRemembered();
     });
     digitsSelect.addEventListener('change', function() {
       lastCodeWindow = -1;
       if (secretBytes) { tick(); showStatus('info', 'Digits set to ' + digitsSelect.value + '.'); }
       else clearSecret();
+      saveIfRemembered();
     });
     algorithmSelect.addEventListener('change', function() {
       lastCodeWindow = -1;
@@ -824,6 +860,7 @@
       } else {
         tick();
       }
+      saveIfRemembered();
     });
 
     toggleSecret.addEventListener('click', function() {
@@ -861,10 +898,13 @@
     });
 
     demoBtn.addEventListener('click', function() {
+      periodSelect.value = '30';
+      digitsSelect.value = '8';
+      algorithmSelect.value = 'SHA1';
       secretInput.value = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
       onSecretInput();
       saveIfRemembered();
-      showStatus('info', 'RFC 6238 SHA-1 test key loaded. At T=59s with 30s/8-digit settings, the expected code is 94287082.');
+      showStatus('info', 'RFC 6238 SHA-1 test key loaded with a 30s period and 8 digits. At T=59s the expected code is 94287082.');
     });
 
     clearBtn.addEventListener('click', function() {
@@ -916,9 +956,25 @@
       var saved = null;
       try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
       if (saved) {
-        secretInput.value = saved;
+        var cfg = null;
+        if (saved.charAt(0) === '{') {
+          try { cfg = JSON.parse(saved); } catch (e) { cfg = null; }
+        }
+        if (cfg && typeof cfg === 'object') {
+          var savedPeriod = String(cfg.period || '30');
+          var savedDigits = String(cfg.digits || '6');
+          var savedAlg = String(cfg.algorithm || 'SHA1').toUpperCase().replace(/[-_]/g, '');
+          if (savedPeriod === '30' || savedPeriod === '60') periodSelect.value = savedPeriod;
+          if (savedDigits === '6' || savedDigits === '8') digitsSelect.value = savedDigits;
+          if (HASHES[savedAlg]) algorithmSelect.value = savedAlg;
+          secretInput.value = normalizeSecret(cfg.secret || '');
+        } else {
+          // Backwards compatibility with the earlier plain-string format.
+          secretInput.value = saved;
+        }
         rememberChk.checked = true;
         onSecretInput();
+        saveIfRemembered();
       } else {
         clearSecret();
       }

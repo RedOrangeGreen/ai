@@ -15,6 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Playground" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://redorangegreen.github.io/ai/llamacppquickstart.html" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="llama.cpp Quickstart" />
   <meta name="twitter:description" content="Build llama.cpp from source, download a GGUF model and run a local LLM from the command line. Tested on Ubuntu 26.04 LTS." />
@@ -25,13 +26,17 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "llama.cpp Quickstart",
+    "url": "https://redorangegreen.github.io/ai/llamacppquickstart.html",
     "description": "Compile llama.cpp from source, download a GGUF model and run a local text generation chat from the command line.",
-    "dateModified": "2026-11-26",
+    "inLanguage": "en",
+    "dateModified": "2026-12-05",
+    "publisher": { "@type": "Organization", "name": "AI Playground", "url": "https://redorangegreen.github.io/ai/" },
     "totalTime": "PT30M",
     "tool": [
       { "@type": "HowToTool", "name": "git" },
       { "@type": "HowToTool", "name": "cmake" },
-      { "@type": "HowToTool", "name": "C++ build toolchain (build-essential)" }
+      { "@type": "HowToTool", "name": "C++ build toolchain (build-essential)" },
+      { "@type": "HowToTool", "name": "OpenSSL development headers (libssl-dev)" }
     ],
     "step": [
       { "@type": "HowToStep", "name": "Install dependencies and clone the source", "text": "Install git, build-essential, cmake and libssl-dev, then clone https://github.com/ggml-org/llama.cpp." },
@@ -60,6 +65,13 @@ body { background: radial-gradient(circle at top, #1d283a 0, #020617 55%, #000 1
 .card-sub { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 1rem; }
 .btn-back { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; color: var(--text-muted); text-decoration: none; padding: 0.35rem 0; transition: color var(--transition-fast); }
 .btn-back:hover { color: var(--accent); }
+.toc { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: -0.25rem 0 1.5rem; font-size: 0.78rem; }
+.toc-label { color: var(--text-main); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.2rem; }
+.toc a { color: var(--text-muted); text-decoration: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); padding: 0.3rem 0.65rem; background: rgba(15,23,42,0.6); transition: color var(--transition-fast), border-color var(--transition-fast); }
+.toc a:hover { color: var(--accent); border-color: var(--accent); }
+.card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.2rem; }
+.card-head .card-title { margin: 0; }
+.card-head .copy-all ~ .copy-all { margin-left: 0; }
 footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(148,163,184,0.35); font-size: 0.78rem; color: var(--text-muted); text-align: center; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-body); }
@@ -72,7 +84,7 @@ footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(148,1
 }
 @media print {
   body { background: #fff !important; color: #111 !important; }
-  .btn-back, footer, .back-to-top, .copy-all { display: none !important; }
+  .btn-back, footer, .back-to-top, .copy-all, .toc { display: none !important; }
   .card, pre.cmd, pre.terminal, code { background: #fff !important; color: #111 !important; border-color: #ccc !important; box-shadow: none !important; }
   .card { content-visibility: visible !important; }
   .card-sub, .note-list li, .hero-subtitle, footer, pre.terminal .dim { color: #111 !important; }
@@ -120,7 +132,7 @@ pre.terminal .dim{ color: #8b949e; }
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <noscript><div class="noscript-notice" role="note">This page requires JavaScript to render its interactive content. Please enable JavaScript to continue.</div></noscript>
+  <noscript><div class="noscript-notice" role="note">JavaScript adds the copy buttons and back-to-top control. All instructions and section links below remain usable without it.</div></noscript>
   <main id="main-content" class="page-shell" tabindex="-1">
     <div style="margin-bottom:0.5rem;">
       <a href="index.html" class="btn-back">
@@ -130,8 +142,16 @@ pre.terminal .dim{ color: #8b949e; }
     <h1 class="hero-title"><span>llama.cpp Quickstart</span></h1>
     <p class="hero-subtitle">Build llama.cpp from source, download a GGUF model, run a local LLM from the command line and build small C++ agents on top of it. Tested on Ubuntu 26.04 LTS.</p>
 
-    <div class="card" role="region" aria-label="What you need" tabindex="-1">
-      <div class="card-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> What you need</div>
+    <nav class="toc" aria-label="On this page">
+      <span class="toc-label">On this page</span>
+      <a href="#requirements">Requirements</a>
+      <a href="#setup">Setup and first run</a>
+      <a href="#editrun">Edit and second run</a>
+      <a href="#agent">Simple Agent</a>
+    </nav>
+
+    <div class="card" id="requirements" role="region" aria-label="What you need" tabindex="-1">
+      <h2 class="card-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> What you need</h2>
       <div class="card-sub">Overview</div>
       <ul class="note-list">
         <li><strong>Ubuntu (or Debian) Linux</strong> (last tested on Ubuntu 26.04 LTS) with <code>sudo</code> access. Every command below is plain Linux shell — no GUI required.</li>
@@ -142,7 +162,8 @@ pre.terminal .dim{ color: #8b949e; }
     </div>
 
     <div class="card" id="setup" role="region" aria-label="Setup and first run" tabindex="-1">
-      <div class="card-title"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Setup and first run
+      <div class="card-head">
+        <h2 class="card-title"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Setup and first run</h2>
         <button type="button" class="copy-all" data-copy-target="setupCmds" title="Copy all commands to the clipboard"><i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-all-label" aria-live="polite">Copy all commands</span></button>
       </div>
       <div class="card-sub">Copy and paste in order</div>
@@ -163,7 +184,8 @@ independence, agility and ability to purr.</span>
     </div>
 
     <div class="card" id="editrun" role="region" aria-label="Edit and second run" tabindex="-1">
-      <div class="card-title"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit and second run
+      <div class="card-head">
+        <h2 class="card-title"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit and second run</h2>
         <button type="button" class="copy-all" data-copy-target="editrunCmds" title="Copy all commands to the clipboard"><i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-all-label" aria-live="polite">Copy all commands</span></button>
       </div>
       <div class="card-sub">Change <code>&gt;</code> to <code>Enter question&gt;</code>, rebuild, run again</div>
@@ -180,9 +202,10 @@ eyes from all directions.</span>
     </div>
 
     <div class="card" id="agent" role="region" aria-label="Simple Agent" tabindex="-1">
-      <div class="card-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> Simple Agent
-        <button type="button" class="copy-all" data-copy-target="agentSrc" style="margin-left:1rem;" title="Copy C++ source to the clipboard"><i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-all-label" aria-live="polite">Copy C++ source</span></button>
-        <button type="button" class="copy-all" data-copy-target="agentCmds" style="margin-left:0.75rem;" title="Copy commands to the clipboard"><i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-all-label" aria-live="polite">Copy compilation/run commands</span></button>
+      <div class="card-head">
+        <h2 class="card-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> Simple Agent</h2>
+        <button type="button" class="copy-all" data-copy-target="agentSrc" title="Copy C++ source to the clipboard"><i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-all-label" aria-live="polite">Copy C++ source</span></button>
+        <button type="button" class="copy-all" data-copy-target="agentCmds" title="Copy commands to the clipboard"><i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-all-label" aria-live="polite">Copy compilation/run commands</span></button>
       </div>
       <div class="card-sub">An ultra-simple, self-contained C++ agent — a prompt loop with a small sampler chain so small models don't get stuck repeating themselves. Assumes llama.cpp has been installed as detailed in 'Setup and first run' above</div>
 <pre class="cmd" tabindex="0" role="region" aria-label="Agent source" id="agentSrc"><code class="language-cpp">// agent.cpp — incremental llama.cpp agent loop
