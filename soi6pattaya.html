@@ -308,10 +308,9 @@
       border-top: 1px solid rgba(148,163,184,0.35);
       font-size: 0.78rem; color: var(--text-muted); text-align: center;
     }
-    .back-top { margin: 1.5rem 0 0; text-align: right; font-size: 0.8rem; }
-    .back-top a { color: var(--text-muted); text-decoration: none; }
-    .back-top a:hover { color: var(--accent); }
-    .back-top i { font-size: 0.7rem; margin-right: 0.2rem; }
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; border-radius: 999px; border: none; background: linear-gradient(120deg, #38bdf8, #0ea5e9); color: #0b1120; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(8,47,73,0.6); opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.9); transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, visibility 0.3s; z-index: 1000; pointer-events: none; }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 12px 32px rgba(8,47,73,0.8); }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-body); }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
@@ -323,7 +322,7 @@
     }
     @media print {
       body { background: #fff !important; color: #111 !important; }
-      .btn-back, footer, #splash-image, .video-embed, .video-caption, .toc, .back-top { display: none !important; }
+      .btn-back, footer, #splash-image, .video-embed, .video-caption, .toc, .back-to-top { display: none !important; }
       .card, .meta-tag {
         background: #fff !important; color: #111 !important;
         border-color: #ccc !important; box-shadow: none !important;
@@ -479,7 +478,8 @@
     <span class="splash-hint">Click / tap or press Esc to skip</span>
   </div>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <main id="main-content" class="page-shell" itemscope itemtype="https://schema.org/Article">
+  <noscript><div style="margin:1rem auto;max-width:900px;padding:0.9rem 1.1rem;border-radius:12px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.35);color:#f9fafb;font-size:0.85rem;line-height:1.5;" role="note">JavaScript enables the interactive Connect 4 game and back-to-top button on this page. The analysis content remains readable without it.</div></noscript>
+  <main id="main-content" class="page-shell" tabindex="-1" itemscope itemtype="https://schema.org/Article">
     <meta itemprop="name" content="Human Behaviour Analysis: Soi 6, Pattaya, Thailand" />
     <meta itemprop="inLanguage" content="en" />
     <meta itemprop="about" content="A concentrated commercial marketplace for biological replication drives and social exchange" />
@@ -802,13 +802,13 @@
 
     </section>
 
-    <p class="back-top"><a href="#main-content"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</a></p>
-
     <footer>
     Updated 5 Dec 2026 &middot; Structured behavioural analysis for AI agent comprehension.<br>
     Third-party video and data references are illustrative; verify anything you rely on.
     </footer>
 </main>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
   <!-- Connect 4 AI worker source; executed in a Worker, or inline as a fallback. -->
   <script type="text/plain" id="c4-ai-worker">
@@ -1000,10 +1000,26 @@
 
       // Wait one second, then zoom into the image before revealing the page.
       var timer = window.setTimeout(function () { hideSplash(false); }, 1000);
+
+      function skipNow() {
+        window.clearTimeout(timer);
+        hideSplash(true);
+      }
+
+      splash.addEventListener('click', function (e) {
+        e.preventDefault();
+        skipNow();
+      });
+
+      splash.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        skipNow();
+      }, { passive: false });
+
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          window.clearTimeout(timer);
-          hideSplash(true);
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          e.preventDefault();
+          skipNow();
         }
       });
     })();
@@ -1311,6 +1327,19 @@
       });
       reset();
     })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var topBtn = document.getElementById('backToTop');
+      if (!topBtn) return;
+      window.addEventListener('scroll', function () {
+        topBtn.classList.toggle('visible', window.scrollY > 400);
+      }, { passive: true });
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    }());
   </script>
 </body>
 </html>

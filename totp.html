@@ -899,12 +899,12 @@
 
     demoBtn.addEventListener('click', function() {
       periodSelect.value = '30';
-      digitsSelect.value = '8';
+      digitsSelect.value = '6';
       algorithmSelect.value = 'SHA1';
       secretInput.value = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
       onSecretInput();
       saveIfRemembered();
-      showStatus('info', 'RFC 6238 SHA-1 test key loaded with a 30s period and 8 digits. At T=59s the expected code is 94287082.');
+      showStatus('info', 'RFC 6238 SHA-1 test key loaded with a 30s period and 6 digits. At T=59s the expected code is 287082.');
     });
 
     clearBtn.addEventListener('click', function() {
