@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#050816" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="An Ubuntu Linux version of the Windows Clear Clipboard Data tool, written in Python/GTK." />
+  <meta name="author" content="AI Playground" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Clear Clipboard Data" />
+  <meta property="og:description" content="An Ubuntu Linux version of the Windows Clear Clipboard Data tool, written in Python/GTK." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI Playground" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://redorangegreen.github.io/ai/clipmon.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Clear Clipboard Data" />
+  <meta name="twitter:description" content="An Ubuntu Linux version of the Windows Clear Clipboard Data tool, written in Python/GTK." />
+  <title>Clear Clipboard Data</title>
+  <link rel="canonical" href="https://redorangegreen.github.io/ai/clipmon.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" referrerpolicy="no-referrer" /></noscript>
+  <style>
+    :root {
+      accent-color: #38bdf8;
+      --bg-body: #050816;
+      --accent: #38bdf8;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148,163,184,0.25);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 10px 30px rgba(15,23,42,0.7);
+      --transition-fast: 0.18s ease-out;
+    }
+    body {
+      background: radial-gradient(circle at top, #1d283a 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+      margin: 0; min-height: 100vh; min-height: 100dvh; -webkit-tap-highlight-color: transparent;
+    }
+    .page-shell { max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+    .hero-title {
+      font-size: clamp(2rem,3vw + 1rem,2.8rem); font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 0.4rem;
+    }
+    .hero-title span {
+      background: linear-gradient(120deg,#22c55e,#38bdf8,#a855f7);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-size: 200% 200%; animation: gradientShift 4s ease infinite;
+    }
+    @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .hero-subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.8rem; line-height: 1.6; }
+    .card {
+      padding: 1.4rem 1.6rem; border-radius: var(--radius-lg);
+      background: rgba(15,23,42,0.96); border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-subtle); margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-size: 1.05rem; font-weight: 600; margin: 0 0 0.8rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card-title i { color: var(--accent); font-size: 1rem; }
+    .field-label {
+      display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
+      margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    textarea, input[type="text"], input[type="password"] {
+      width: 100%; padding: 0.65rem 1rem; border-radius: 12px;
+      border: 1px solid var(--border-subtle); background: rgba(15,23,42,0.9);
+      color: var(--text-main); font-size: 0.9rem; outline: none;
+      font-family: inherit; resize: vertical; box-sizing: border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
+      border-color: rgba(56,189,248,0.5); box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+    }
+    textarea::placeholder, input[type="text"]::placeholder, input[type="password"]::placeholder { color: var(--text-muted); }
+    input[type="text"], input[type="password"] { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; letter-spacing: 0.05em; }
+    input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    select {
+      padding: 0.45rem 0.65rem; border-radius: 10px; font-size: 0.85rem;
+      border: 1px solid var(--border-subtle); background: rgba(15,23,42,0.9);
+      color: var(--text-main); outline: none; cursor: pointer;
+    }
+    select:focus { border-color: rgba(56,189,248,0.5); box-shadow: 0 0 0 3px rgba(56,189,248,0.1); }
+    .field-group { margin-bottom: 1rem; }
+    .field-group:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      border-radius: var(--radius-pill); padding: 0.5rem 1.1rem; font-size: 0.88rem;
+      border: none; background: linear-gradient(120deg,#38bdf8,#0ea5e9);
+      color: #0b1120; font-weight: 600; cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, filter 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 35px rgba(8,47,73,0.9); filter: brightness(1.05); }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn:disabled { opacity: 0.4; pointer-events: none; }
+    .btn-sm { padding: 0.3rem 0.75rem; font-size: 0.78rem; }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border-subtle);
+      color: var(--text-muted); box-shadow: none;
+    }
+    .btn-ghost:hover { border-color: rgba(56,189,248,0.4); color: var(--accent); box-shadow: none; transform: translateY(-1px); }
+    .btn-green { background: linear-gradient(120deg,#22c55e,#16a34a); }
+    .btn-green:hover { box-shadow: 0 14px 35px rgba(22,163,74,0.5); }
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .status-msg {
+      display: none; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 0.85rem; border-radius: 10px; font-size: 0.82rem;
+      margin-top: 0.8rem;
+    }
+    .status-msg.visible { display: flex; }
+    .status-msg.ok { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #bbf7d0; }
+    .status-msg.err { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+    .status-msg.info { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: #bae6fd; }
+    .status-msg i { font-size: 0.75rem; flex-shrink: 0; }
+    .divider {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin: 1.5rem 0; color: var(--text-muted); font-size: 0.78rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border-subtle);
+    }
+    .info-note {
+      font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;
+      padding: 0.6rem 0.85rem; border-radius: 10px;
+      background: rgba(56,189,248,0.04); border: 1px solid rgba(56,189,248,0.1);
+      margin-top: 0.5rem;
+    }
+    .info-note i { color: var(--accent); margin-right: 0.3rem; }
+    code {
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.9em; padding: 0.05em 0.35em; border-radius: 5px;
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.15);
+      color: #bae6fd; overflow-wrap: anywhere;
+    }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem;
+      color: var(--text-muted); text-decoration: none; padding: 0.35rem 0;
+      transition: color var(--transition-fast);
+    }
+    .btn-back:hover { color: var(--accent); }
+    footer {
+      margin-top: 2rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(148,163,184,0.35);
+      font-size: 0.78rem; color: var(--text-muted); text-align: center;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
+    ::selection { background: rgba(56,189,248,0.3); color: #fff; }
+    *:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+      .btn:hover { transform: none; }
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .btn-back, footer, .status-msg, .back-to-top, .btn-row, .eye-btn, .paste-btn { display: none !important; }
+      .card { background: #fff !important; border: 1px solid #ddd !important; box-shadow: none !important; }
+      .hero-title span { color: #111 !important; -webkit-background-clip: unset; background-clip: unset; background: none; }
+      textarea, input[type="text"], input[type="password"], select {
+        border-color: #ccc !important; background: #fff !important; color: #111 !important;
+      }
+      .code-display, .code-display.placeholder, .code-meta, .code-meta strong,
+      .ring-label, .ring-seconds, .field-label, .setting-hint, .hero-subtitle {
+        color: #111 !important; text-shadow: none !important;
+      }
+      .ring, .ring.placeholder, .ring-inner {
+        background: #fff !important; filter: none !important; opacity: 1 !important;
+      }
+      .info-note { background: #fff !important; border-color: #ddd !important; color: #111 !important; }
+    }
+    @media (max-width: 480px) {
+      .card { padding: 1rem; }
+      .page-shell { padding: 1rem 0.75rem 2rem; }
+    }
+    html { scroll-behavior: smooth; overscroll-behavior: none; }
+    * { scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.25) var(--bg-body); }
+    h1, h2, h3, p { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    .paste-btn {
+      position: absolute; top: 0.5rem; right: 0.5rem;
+      background: rgba(15,23,42,0.9); border: 1px solid var(--border-subtle);
+      color: var(--text-muted); border-radius: 8px; padding: 0.25rem 0.5rem;
+      font-size: 0.72rem; cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .paste-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .paste-btn.pasted { border-color: #22c55e; color: #22c55e; }
+    .eye-btn {
+      position: absolute; top: 0.5rem; left: 0.5rem;
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+      font-size: 0.9rem; padding: 0.2rem 0.4rem; border-radius: 6px;
+      transition: color var(--transition-fast);
+    }
+    .eye-btn:hover { color: var(--accent); }
+    .input-wrap { position: relative; }
+    .input-wrap input { padding-left: 2.8rem; padding-right: 8rem; }
+
+    .settings-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+    .setting-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .setting-item .field-label { margin-bottom: 0; }
+    .setting-hint { margin: 0.55rem 0 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+    .remember-hint { margin: 0.55rem 0 0; font-size: 0.75rem; color: rgba(239,68,68,0.9); line-height: 1.45; border-left: 3px solid rgba(239,68,68,0.45); padding-left: 0.7rem; background: rgba(239,68,68,0.07); border-radius: 0 8px 8px 0; }
+    .remember-row {
+      display: flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem;
+      font-size: 0.8rem; color: var(--text-muted); cursor: pointer; user-select: none;
+    }
+
+    .code-area { text-align: center; padding-top: 0.25rem; }
+    .code-display {
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: clamp(2.4rem, 11vw, 3.6rem); font-weight: 700;
+      letter-spacing: 0.18em; font-variant-numeric: tabular-nums;
+      color: #34d399; text-shadow: 0 0 24px rgba(52,211,153,0.35);
+      user-select: all; padding: 0.25rem 0.5rem;
+    }
+    .code-display.placeholder { color: var(--text-muted); text-shadow: none; letter-spacing: 0.12em; }
+    .ring {
+      width: 148px; height: 148px; border-radius: 50%; margin: 1.1rem auto 0.9rem;
+      display: grid; place-items: center;
+      background: conic-gradient(#22c55e var(--pct, 100%), rgba(148,163,184,0.15) 0);
+      transition: background 0.25s linear;
+    }
+    .ring.placeholder { filter: grayscale(0.8); opacity: 0.55; }
+    .ring-inner {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: #0f172a; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .ring-seconds { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-main); }
+    .ring-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+    .code-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; }
+    .code-meta strong { color: var(--text-main); font-weight: 600; }
+    .back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px;
+      border-radius: 999px; border: none;
+      background: linear-gradient(120deg, #38bdf8, #0ea5e9); color: #0b1120;
+      font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(8,47,73,0.6);
+      opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, visibility 0.3s;
+      z-index: 1000; pointer-events: none;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 12px 32px rgba(8,47,73,0.8); }
+
+    @container card (max-width: 380px) {
+      .btn-row { flex-direction: column; }
+      .btn-row .btn { width: 100%; }
+      .settings-row { flex-direction: column; align-items: stretch; }
+    }
+    .card { container-type: inline-size; container-name: card; }
+    @media (prefers-contrast: more) {
+      textarea, input[type="text"], input[type="password"], select { border-width: 2px; }
+      .btn { border: 2px solid transparent; }
+    }
+    .skip-link {
+      position: absolute; top: -999px; left: 0.5rem; z-index: 9999;
+      background: #0b1120; color: var(--accent); padding: 0.5rem 1rem;
+      border-radius: 0 0 8px 8px; font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--accent); border-top: none;
+    }
+    .skip-link:focus { top: 0; }
+    .noscript-notice {
+      margin: 0 auto 1rem; max-width: 640px; padding: 0.9rem 1.1rem;
+      border-radius: 12px; background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.35); color: var(--text-main);
+      font-size: 0.85rem; line-height: 1.5;
+    }
+    section[id], h1[id], h2[id], h3[id], #main-content { scroll-margin-top: 1.5rem; }
+    .code-block { position: relative; margin-top: 0.5rem; }
+    .code-block pre {
+      margin: 0; background: #0d1117;
+      border: 1px solid rgba(148,163,184,0.2);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px; padding: 2.4rem 1rem 1rem;
+      overflow-x: auto; font-size: 0.78rem; line-height: 1.55;
+      tab-size: 4;
+    }
+    .code-block pre code {
+      background: none; border: none; padding: 0;
+      color: #e6edf3;
+      font-family: 'SF Mono','Fira Code','Consolas',monospace;
+      font-size: 1em;
+    }
+    .code-block .copy-btn {
+      position: absolute; top: 0.5rem; right: 0.5rem;
+      width: 30px; height: 30px; border-radius: 7px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(13,17,23,0.95); color: #cbd5e1;
+      font-size: 0.8rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .code-block .copy-btn:hover { color: var(--accent); border-color: rgba(56,189,248,0.5); }
+    .code-block .copy-btn.copied { color: #22c55e; border-color: rgba(34,197,94,0.5); }
+    .shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+    .shot { margin: 0; width: 352px; max-width: 100%; display: flex; flex-direction: column; gap: 0.5rem; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-subtle); background: #0b1120; box-shadow: var(--shadow-subtle); }
+    .shot figcaption { font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+    @media print {
+      .shot img { box-shadow: none; border-color: #ccc; }
+      .shot figcaption { color: #111; }
+    }
+    @media print {
+      .code-block pre { background: #f6f8fa !important; border-color: #ccc !important; }
+      .code-block pre code { color: #111 !important; }
+      .code-block .copy-btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <div style="margin-bottom:0.5rem;">
+      <a href="index.html" class="btn-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back
+      </a>
+    </div>
+    <h1 class="hero-title"><span>Clear Clipboard Data</span></h1>
+    <p class="hero-subtitle">An Ubuntu Linux version of the Windows tool, written in Python/GTK.</p>
+
+    <div class="card">
+      <h2 class="card-title"><i class="fa-brands fa-python" aria-hidden="true"></i> Python / GTK app</h2>
+      <p class="hero-subtitle" style="margin-bottom:1rem;">Save the script below as <code>clipboard_monitor.py</code>, then run it with <code>python3 ./clipboard_monitor.py</code>.</p>
+      <div class="info-note" style="margin:0 0 1.1rem;"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Requires <code>xclip</code> and <code>python3-gi</code>: <code>sudo apt install xclip python3-gi</code></div>
+      <div class="code-block">
+        <button type="button" class="copy-btn" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        <pre tabindex="0" role="region" aria-label="Python clipboard monitor source code"><code>#!/usr/bin/env python3
+"""
+Simple GTK clipboard monitor for GNOME/X11/Wayland sessions.
+
+This app shows whether the clipboard currently has content and provides a button
+to clear it.
+
+Why xclip?
+- On GNOME Wayland, the clipboard is bridged between Wayland and XWayland.
+- Clearing the X11 clipboard selections with xclip also clears the bridged
+  clipboard without creating a temporary Wayland surface (which can cause dock
+  flicker/pulsing in some setups).
+
+Usage:
+    python3 ./clipboard_monitor.py
+
+Requirements:
+    sudo apt install xclip python3-gi
+"""
+
+import subprocess
+import sys
+import warnings
+
+warnings.filterwarnings('ignore', category=DeprecationWarning)
+
+def check_command(cmd):
+    """Return True if the command can be executed."""
+    try:
+        subprocess.run(cmd, capture_output=True, timeout=2)
+        return True
+    except FileNotFoundError:
+        return False
+
+def show_error(msg):
+    """Show an error dialog (or stderr fallback) and exit."""
+    try:
+        err = Gtk.MessageDialog(
+            None, 0, Gtk.MessageType.ERROR, Gtk.ButtonsType.OK, msg
+        )
+        for child in err.get_message_area().get_children():
+            if isinstance(child, Gtk.Label):
+                child.set_selectable(True)
+        err.run()
+    except NameError:
+        print(f"Error: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+try:
+    import gi
+    gi.require_version('Gtk', '3.0')
+    from gi.repository import Gtk, Gdk, GLib
+except ImportError:
+    show_error("python3-gi is required but could not be imported.")
+
+if not check_command(['xclip', '-selection', 'clipboard', '-o']):
+    show_error("xclip not found. Please install it with: sudo apt install xclip")
+
+class ClipboardMonitor(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Clipboard Monitor")
+        self.set_default_size(300, 150)
+        self.connect("destroy", Gtk.main_quit)
+
+        self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.box.set_halign(Gtk.Align.CENTER)
+        self.box.set_valign(Gtk.Align.CENTER)
+        self.box.set_margin_start(20)
+        self.box.set_margin_end(20)
+        self.box.set_margin_top(20)
+        self.box.set_margin_bottom(20)
+        self.add(self.box)
+
+        self.label = Gtk.Label(label="Checking clipboard...")
+        self.box.pack_start(self.label, True, True, 0)
+
+        self.clear_button = Gtk.Button(label="Clear clipboard")
+        self.clear_button.connect("clicked", self.on_clear_clicked)
+        self.box.pack_start(self.clear_button, True, True, 0)
+
+        self.prev_state = None
+
+        # Prefer event-driven updates: GTK emits owner-change when this app can
+        # observe clipboard ownership changes.
+        self.clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        self.clipboard.connect("owner-change", self.on_owner_change)
+
+        # Recheck when the window becomes active/visible again. This helps when
+        # clipboard changes happened while the app was unfocused.
+        self.connect("focus-in-event", self.on_focus_in)
+        self.connect("window-state-event", self.on_window_state)
+
+        # Fallback refresh: on Wayland, owner-change may not be delivered for
+        # clipboard updates made by other native apps. A low-frequency poll keeps
+        # the UI accurate with minimal overhead.
+        GLib.timeout_add_seconds(1, self._poll_fallback)
+
+        # Initialize the displayed state.
+        self.check_clipboard()
+
+    def on_owner_change(self, clipboard, event):
+        """Handle clipboard owner changes reported by GTK."""
+        self.check_clipboard()
+
+    def on_focus_in(self, widget, event):
+        """Refresh state when the window regains focus."""
+        self.check_clipboard()
+
+    def on_window_state(self, widget, event):
+        """Refresh state on window state changes (e.g., shown/focused)."""
+        self.check_clipboard()
+
+    def _poll_fallback(self):
+        """Periodic fallback check for environments without reliable owner-change events."""
+        self.check_clipboard()
+        return True  # Keep the timeout active.
+
+    def check_clipboard(self):
+        """Read the current clipboard state and update the UI if it changed."""
+        try:
+            # Read via xclip (X11 clipboard selection), which matches the clear
+            # method used below and works in the target GNOME/XWayland setup.
+            result = subprocess.run(
+                ['xclip', '-selection', 'clipboard', '-o'],
+                capture_output=True, text=True, timeout=2
+            )
+            has_content = result.returncode == 0 and bool(result.stdout.strip())
+        except Exception:
+            has_content = False
+
+        state = "non-empty" if has_content else "empty"
+        if state != self.prev_state:
+            self.prev_state = state
+            self.update_ui(state)
+
+    def update_ui(self, state):
+        """Render the current clipboard state in the window."""
+        if state == "empty":
+            self.label.set_markup("Clipboard is &lt;b&gt;empty&lt;/b&gt;")
+            self.clear_button.get_style_context().remove_class(Gtk.STYLE_CLASS_SUGGESTED_ACTION)
+            self.clear_button.set_sensitive(False)
+        else:
+            self.label.set_markup("&lt;b&gt;&lt;big&gt;Clipboard has content&lt;/big&gt;&lt;/b&gt;")
+            self.clear_button.get_style_context().add_class(Gtk.STYLE_CLASS_SUGGESTED_ACTION)
+            self.clear_button.set_sensitive(True)
+
+    def on_clear_clicked(self, widget):
+        """Clear clipboard and primary selections."""
+        try:
+            # X11 has multiple selections:
+            # - "clipboard": explicit copy/cut (Ctrl+C / Ctrl+X)
+            # - "primary": current mouse selection (middle-click paste)
+            # Clear both to avoid leaving selectable/pasteable content behind.
+            result_clip = subprocess.run(
+                ['xclip', '-selection', 'clipboard'],
+                input='', encoding='utf-8'
+            )
+            result_prim = subprocess.run(
+                ['xclip', '-selection', 'primary'],
+                input='', encoding='utf-8'
+            )
+            if result_clip.returncode == 0 and result_prim.returncode == 0:
+                self.prev_state = "empty"
+                self.update_ui("empty")
+        except Exception as e:
+            err = Gtk.MessageDialog(
+                self, Gtk.DialogFlags.DESTROY_WITH_PARENT,
+                Gtk.MessageType.ERROR, Gtk.ButtonsType.OK,
+                f"Error clearing clipboard: {e}"
+            )
+            err.run()
+            err.destroy()
+
+def main():
+    win = ClipboardMonitor()
+    win.show_all()
+    Gtk.main()
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title"><i class="fa-solid fa-image" aria-hidden="true"></i> Screenshots</h2>
+      <div class="shots">
+        <figure class="shot">
+          <img src="clipempty.png" width="352" height="239" loading="lazy" alt="Clipboard Monitor window showing 'Clipboard is empty' with the clear button disabled" />
+          <figcaption>Clipboard empty</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="clipfull.png" width="352" height="239" loading="lazy" alt="Clipboard Monitor window showing 'Clipboard has content' with the clear button enabled" />
+          <figcaption>Clipboard has content</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <footer>
+      For informational purposes only. Use responsibly.
+    </footer>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.code-block .copy-btn');
+      if (!btn) return;
+      var icon = btn.querySelector('i');
+      var resetTimer = null;
+
+      function fallbackCopy(value, done) {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      btn.addEventListener('click', function () {
+        var code = btn.closest('.code-block').querySelector('pre code');
+        if (!code) return;
+        var text = code.textContent;
+
+        function done() {
+          btn.classList.add('copied');
+          btn.setAttribute('aria-label', 'Copied');
+          if (icon) icon.className = 'fa-solid fa-check';
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.setAttribute('aria-label', 'Copy code');
+            if (icon) icon.className = 'fa-regular fa-copy';
+          }, 1500);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {
+            fallbackCopy(text, done);
+          });
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var backToTop = document.getElementById('backToTop');
+      if (!backToTop) return;
+      window.addEventListener('scroll', function () {
+        backToTop.classList.toggle('visible', window.scrollY > 400);
+      });
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
